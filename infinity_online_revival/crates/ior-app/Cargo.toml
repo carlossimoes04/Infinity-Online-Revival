@@ -1,0 +1,27 @@
+[package]
+name = "ior-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "infinity-online-revival"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+ior-server = { path = "../ior-server" }
+tauri = { version = "2", features = [] }
+tokio = { version = "1", features = ["full"] }
+axum = "0.7"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+anyhow = "1"
+dirs = "5"
+sha2 = "0.10"
+hex = "0.4"
+chrono = "0.4"
+rfd = "0.15"

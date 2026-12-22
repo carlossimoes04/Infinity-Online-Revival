@@ -1,0 +1,12 @@
+[workspace]
+members = [
+    "crates/ior-server",
+    "crates/ior-app",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["Infinity: Online Revival Contributors"]
+license = "MIT"

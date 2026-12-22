@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infinity: Online Revival</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="di3Stage" class="di3-stage">
+    <canvas id="sparkCanvas"></canvas>
+    <div class="hub-horizon"></div>
+
+    <!-- Top Strip -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-hex">
+          <svg viewBox="0 0 48 48" width="32" height="32" fill="none">
+            <polygon points="24,3 43,13.5 43,34.5 24,45 5,34.5 5,13.5" stroke="#ffffff" stroke-width="2.6" fill="rgba(42,166,255,0.22)"/>
+            <text x="24" y="30" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="900" font-family="Trebuchet MS, Segoe UI, sans-serif">IN</text>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">INFINITY: <span class="gold-text">ONLINE REVIVAL</span></div>
+          <div class="brand-sub">DISNEY INFINITY 3.0 • EDITION REVIVAL v0.1.0</div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button class="btn-ghost sm" id="btnThemeSwitch" title="Toggle backdrop between Toy Box Hub and Space 3.0">Backdrop: Toy Box Hub</button>
+        <div class="mini-profile-pill">
+          <div class="avatar-hex sm" id="sidebarAvatar">P1</div>
+          <div>
+            <div class="mini-name" id="sidebarName">Player1</div>
+            <div class="mini-status"><span class="dot online" id="serverDot"></span><span id="sidebarServerText">Local :28080</span></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Authentic Disney Infinity 3.0 Two-Window Layout -->
+    <div class="di3-layout">
+      <!-- Left Menu Window (Faithful to In-Game PAUSE MENU / Community Content) -->
+      <aside class="di3-window di3-nav-window">
+        <div class="di3-ear" title="Infinity: Online Revival">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+            <polygon points="16,3 28,10 28,22 16,29 4,22 4,10" stroke="#ffffff" stroke-width="2.2" fill="rgba(255,255,255,0.1)"/>
+            <text x="16" y="20" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="900" font-family="Trebuchet MS, sans-serif">IN</text>
+          </svg>
+        </div>
+        <div class="di3-header">
+          <span class="di3-header-title">ONLINE MENU</span>
+        </div>
+
+        <nav class="nav-list">
+          <button class="nav-item active" data-tab="portal">
+            <span class="nav-icon">✦</span>
+            <span>Online Portal</span>
+          </button>
+          <button class="nav-item" data-tab="toyboxes">
+            <span class="nav-icon">⬡</span>
+            <span>Disney's Toy Boxes</span>
+            <span class="nav-badge" id="badgeToyboxes">0</span>
+          </button>
+          <button class="nav-item" data-tab="friends">
+            <span class="nav-icon">◈</span>
+            <span>Friends</span>
+            <span class="nav-badge" id="badgeFriends">0</span>
+          </button>
+          <button class="nav-item" data-tab="sessions">
+            <span class="nav-icon">◎</span>
+            <span>Private Sessions</span>
+            <span class="nav-badge" id="badgeSessions">0</span>
+          </button>
+          <button class="nav-item" data-tab="account">
+            <span class="nav-icon">❖</span>
+            <span>Disney Account</span>
+          </button>
+          <button class="nav-item" data-tab="settings">
+            <span class="nav-icon">⚙</span>
+            <span>Options &amp; Proxy</span>
+          </button>
+        </nav>
+
+        <div class="nav-footer-box">
+          <div class="nav-stat-line">
+            <span>Modpack Hash</span>
+            <code id="sidebarModpack">—</code>
+          </div>
+          <div class="nav-stat-line">
+            <span>Offline Mode</span>
+            <span class="ok-text">100% Preserved</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Active Content Window -->
+      <main class="content">
+        <!-- TAB: PORTAL -->
+        <section class="tab-panel active" id="tab-portal">
+          <div class="di3-window">
+            <div class="di3-ear"><span class="ear-glyph">✦</span></div>
+            <div class="di3-header">
+              <span class="di3-header-title">ONLINE PORTAL — TOY BOX HUB</span>
+              <span class="header-tag" id="pillBridge"><span class="dot online"></span><span>Bridge: 127.0.0.1:28080</span></span>
+            </div>
+
+            <div class="di3-body">
+              <div class="hero-grid">
+                <div class="hero-left">
+                  <div class="gold-heading">Infinity: Online Revival</div>
+                  <p class="hero-desc">
+                    Enables online services for <strong>Disney Infinity 3.0</strong> only when launched from this app.
+                    Outside the launcher (via Steam or a regular shortcut), the game stays <strong>100% vanilla offline</strong>.
+                  </p>
+                  <div class="hero-pills">
+                    <div class="pill" id="pillDll">
+                      <span class="dot"></span>
+                      <span>Proxy DLL: checking...</span>
+                    </div>
+                    <div class="pill gold" id="pillModpack">Modpack Hash: —</div>
+                  </div>
+                </div>
+
+                <div class="hero-right">
+                  <button class="btn-launch" id="btnLaunchOnline">
+                    <span class="launch-label" id="launchLabel">▶ PLAY ONLINE</span>
+                    <span class="launch-sub" id="launchSub">Auto-Login enabled • No F9 needed</span>
+                  </button>
+                  <div class="hero-sub-actions">
+                    <button class="btn-select sm" id="btnQuickInstallDll">Update DLL</button>
+                    <button class="btn-ghost danger sm" id="btnQuickRestoreDll">Restore Original</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="kpi-grid">
+                <div class="kpi-card">
+                  <div class="kpi-label">TOY BOXES</div>
+                  <div class="kpi-value cyan" id="kpiToyboxes">0</div>
+                  <div class="kpi-foot">Worlds on server</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-label">FRIENDS</div>
+                  <div class="kpi-value gold" id="kpiFriends">0</div>
+                  <div class="kpi-foot">Synced in-game</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-label">SESSIONS</div>
+                  <div class="kpi-value sky" id="kpiSessions">0</div>
+                  <div class="kpi-foot">Private rooms</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-label">ACCOUNTS</div>
+                  <div class="kpi-value emerald" id="kpiUsers">0</div>
+                  <div class="kpi-foot">Local profiles</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="di3-window">
+            <div class="di3-ear"><span class="ear-glyph">☰</span></div>
+            <div class="di3-header">
+              <span class="di3-header-title">LIVE ACTIVITY</span>
+              <button class="btn-ghost xs" id="btnRefreshLogs">Refresh</button>
+            </div>
+            <div class="di3-body compact">
+              <div class="log-box" id="logBox">Waiting for activity...</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: TOY BOXES -->
+        <section class="tab-panel" id="tab-toyboxes">
+          <div class="di3-window">
+            <div class="di3-ear"><span class="ear-glyph">⬡</span></div>
+            <div class="di3-header">
+              <span class="di3-header-title">COMMUNITY CONTENT — DISNEY'S TOY BOXES</span>
+              <button class="btn-gold xs" id="btnOpenPublishModal">+ Publish Toy Box</button>
+            </div>
+
+            <div class="di3-body">
+              <div class="toolbar">
+                <div class="filter-group" id="tbFilterGroup">
+                  <button class="chip active" data-filter="all">All</button>
+                  <button class="chip" data-filter="featured">Featured</button>
+                  <button class="chip" data-filter="public">Public</button>
+                  <button class="chip" data-filter="mine">My Worlds</button>
+                </div>
+                <div class="toolbar-right">
+                  <input type="text" id="tbSearch" class="input" placeholder="Search Toy Boxes or creators..." />
+                  <select id="tbSort" class="input select">
+                    <option value="updated_at">Most Recent</option>
+                    <option value="likes">Most Liked</option>
+                    <option value="downloads">Most Downloaded</option>
+                    <option value="name">Name (A-Z)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="ugc-split">
+                <div class="toybox-grid" id="toyboxGrid"></div>
+                <aside class="detail-pane" id="tbDetailPane">
+                  <div class="detail-eyebrow">TOY BOX DETAILS</div>
+                  <div class="muted mt-8">Select a Toy Box from the gallery to view its description, file size, likes, and actions.</div>
+                </aside>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: FRIENDS -->
+        <section class="tab-panel" id="tab-friends">
+          <div class="di3-window">
+            <div class="di3-ear"><span class="ear-glyph">◈</span></div>
+            <div class="di3-header">
+              <span class="di3-header-title">COMMUNITY CONTENT — FRIENDS</span>
+              <span class="header-tag">Synced with game</span>
+            </div>
+
+            <div class="di3-body">
+              <div class="subpanel add-friend-card">
+                <div>
+                  <div class="detail-eyebrow">YOUR IDENTIFIER</div>
+                  <div class="id-row">
+                    <span class="id-name" id="myFriendUsername">Player1</span>
+                    <code class="swid-tag" id="myFriendSwid">{...}</code>
+                    <button class="btn-ghost xs" id="btnCopyUsername">Copy Username</button>
+                  </div>
+                </div>
+                <div class="add-friend-right">
+                  <input type="text" id="inputFriendUsername" class="input" placeholder="Friend's username..." />
+                  <button class="btn-select" id="btnAddFriend">Add Friend</button>
+                </div>
+              </div>
+
+              <div class="info-banner mt-12" id="friendsInviteHint">
+                <strong>1-Click Invites + In-Game Pause Menu:</strong> While inside a Toy Box, click <em>Invite</em> below — or use the native <strong>Pause → Online/Multiplayer → Friends</strong> button inside the game! Your friend receives the native in-game popup inside Disney Infinity 3.0 (and in the app) to join with no room codes.
+              </div>
+
+              <div class="friends-grid mt-14" id="friendsGrid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: SESSIONS -->
+        <section class="tab-panel" id="tab-sessions">
+          <div class="di3-window">
+            <div class="di3-ear"><span class="ear-glyph">◎</span></div>
+            <div class="di3-header">
+              <span class="di3-header-title">ONLINE/MULTIPLAYER — PRIVATE SESSIONS &amp; UDP RELAY</span>
+              <div class="form-row">
+                <span class="pill ok" id="sessionNatNegPill">NATNeg/Relay UDP :28081</span>
+                <span class="pill gold" id="sessionModpackPill">Your Modpack: —</span>
+              </div>
+            </div>
+
+            <div class="di3-body">
+              <!-- Live Online Game Instances Bar -->
+              <div class="subpanel live-clients-bar">
+                <div class="panel-header">
+                  <div>
+                    <div class="detail-eyebrow">CONNECTED GAME INSTANCES</div>
+                    <div class="muted" style="font-size:12px">Real-time Quazal Net-Z port detection (as soon as you enter a Toy Box, you are ready to host).</div>
+                  </div>
+                  <button class="btn-ghost xs" id="btnRefreshClients">Refresh</button>
+                </div>
+                <div class="live-clients-pills mt-8" id="liveClientsBar">
+                  <span class="muted">No Disney Infinity 3.0 windows are currently running in Online Mode.</span>
+                </div>
+              </div>
+
+              <!-- Solo 2-Instance Test Mode Card -->
+              <div class="subpanel solo-test-card mt-14">
+                <div class="panel-header">
+                  <div>
+                    <div class="gold-heading sm">🧪 Solo Test Mode (2 Side-by-Side Windows on One PC)</div>
+                    <p class="muted mt-4">Test online multiplayer by yourself without needing a second PC! Window #2 uses the <strong>Player2</strong> account with 100% isolated save data.</p>
+                  </div>
+                </div>
+                <div class="solo-steps mt-8">
+                  <span><strong>1.</strong> Launch Host (Left) and enter any Toy Box.</span>
+                  <span><strong>2.</strong> Create a Private Session below.</span>
+                  <span><strong>3.</strong> Launch Player2 (Right) and wait at the Main Menu.</span>
+                  <span><strong>4.</strong> Click <strong>Connect Player2</strong> — they will join your world!</span>
+                </div>
+                <div class="solo-actions mt-12">
+                  <button class="btn-select sm" id="btnSoloSlot1">▶ 1. Launch Host (Left)</button>
+                  <button class="btn-gold sm" id="btnSoloSlot2">▶ 2. Launch Player2 (Right)</button>
+                  <button class="btn-select sm" id="btnSoloQuickJoin">⚡ Connect Player2 to Active Session</button>
+                </div>
+              </div>
+
+              <div class="two-col mt-14">
+                <div class="subpanel">
+                  <div class="gold-heading sm">Create New Session</div>
+                  <p class="muted mt-4">Generates a private room code (e.g., <code>K7M-4PX</code>) with automatic NATNeg v4 and UDP Relay.</p>
+                  <div class="form-grid">
+                    <label>
+                      <span>Session Name</span>
+                      <input type="text" id="sessName" class="input" placeholder="e.g., Toy Box with Friends" />
+                    </label>
+                    <label>
+                      <span>Optional Note / Address (LAN / Description)</span>
+                      <input type="text" id="sessHostAddr" class="input" placeholder="Optional — UDP Relay connects automatically!" />
+                    </label>
+                    <div class="form-row">
+                      <label style="flex:1">
+                        <span>Max Players</span>
+                        <select id="sessMaxPlayers" class="input select">
+                          <option value="2">2 Players</option>
+                          <option value="3">3 Players</option>
+                          <option value="4" selected>4 Players</option>
+                        </select>
+                      </label>
+                      <label class="checkbox-field" style="margin-top:18px">
+                        <input type="checkbox" id="sessPrivate" checked />
+                        <span>Private Session</span>
+                      </label>
+                    </div>
+                    <button class="btn-select" id="btnCreateSession">Create Session &amp; Generate Code</button>
+                  </div>
+                </div>
+
+                <div class="subpanel">
+                  <div class="gold-heading sm">Join by Room Code</div>
+                  <p class="muted mt-4">Validates the host's Modpack hash and triggers a Direct or UDP Relay join inside the game.</p>
+                  <div class="join-code-row">
+                    <input type="text" id="inputJoinCode" class="input code-input" placeholder="XXX-XXX" maxlength="9" />
+                    <button class="btn-gold" id="btnFindSession">Find</button>
+                  </div>
+                  <div class="form-row mt-8">
+                    <label style="flex:1">
+                      <span style="display:block;font-size:11.5px;font-weight:700;color:#c2e3ff;margin-bottom:3px">Joining Window</span>
+                      <select id="selectJoinClient" class="input select">
+                        <option value="">Automatic (other online window)</option>
+                      </select>
+                    </label>
+                    <label style="flex:1">
+                      <span style="display:block;font-size:11.5px;font-weight:700;color:#c2e3ff;margin-bottom:3px">UDP Network Mode</span>
+                      <select id="selectRelayMode" class="input select">
+                        <option value="auto" selected>Automatic (Direct Local / Internet Relay)</option>
+                        <option value="relay">UDP Relay (Zero Port Forwarding)</option>
+                        <option value="direct">Direct LAN / P2P</option>
+                      </select>
+                    </label>
+                  </div>
+                  <div id="foundSessionBox" class="found-session hidden"></div>
+                  <div class="info-banner">
+                    <strong>NATNeg v4 + UDP Relay Active:</strong> Connects directly on LAN or the same PC; over the Internet, the UDP tunnel traverses NAT/CGNAT with no router port forwarding!
+                  </div>
+                </div>
+              </div>
+
+              <div class="subpanel mt-14">
+                <div class="panel-header">
+                  <div class="gold-heading sm">Active Sessions on Server</div>
+                  <button class="btn-ghost xs" id="btnRefreshSessions">Refresh</button>
+                </div>
+                <div class="sessions-list" id="sessionsList"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: ACCOUNT -->
+        <section class="tab-panel" id="tab-account">
+          <div class="di3-window">
+            <div class="di3-ear"><span class="ear-glyph">❖</span></div>
+            <div class="di3-header">
+              <span class="di3-header-title">DISNEY ACCOUNT — ONLINE REVIVAL PROFILE</span>
+              <span class="header-tag">Secure token authentication</span>
+            </div>
+
+            <div class="di3-body">
+              <div class="two-col">
+                <div class="subpanel">
+                  <div class="gold-heading sm">Active Profile</div>
+                  <div class="active-profile-card">
+                    <div class="avatar-hex lg" id="accAvatar">P1</div>
+                    <div>
+                      <div class="acc-title" id="accDisplayName">Player1</div>
+                      <div class="muted" id="accUsername">@Player1</div>
+                      <code class="swid-tag" id="accSwid">{...}</code>
+                    </div>
+                  </div>
+                  <div class="form-row mt-12">
+                    <input type="text" id="inputNewDisplayName" class="input" placeholder="New in-game display name..." />
+                    <button class="btn-select sm" id="btnUpdateDisplayName">Save</button>
+                  </div>
+
+                  <div class="detail-eyebrow mt-18">LOCAL ACCOUNTS ON SERVER</div>
+                  <div class="accounts-list" id="accountsList"></div>
+                </div>
+
+                <div class="subpanel">
+                  <div class="subtabs">
+                    <button class="chip active" id="subtabLoginBtn">Sign In</button>
+                    <button class="chip" id="subtabRegisterBtn">Create an Account</button>
+                  </div>
+
+                  <div id="formLogin" class="form-grid mt-12">
+                    <label>
+                      <span>Username</span>
+                      <input type="text" id="loginUser" class="input" placeholder="Player1" />
+                    </label>
+                    <label>
+                      <span>Password</span>
+                      <input type="password" id="loginPass" class="input" placeholder="••••••••" />
+                    </label>
+                    <button class="btn-select" id="btnDoLogin">Sign In</button>
+                  </div>
+
+                  <div id="formRegister" class="form-grid mt-12 hidden">
+                    <label>
+                      <span>Username</span>
+                      <input type="text" id="regUser" class="input" placeholder="e.g., InfinityHero" />
+                    </label>
+                    <label>
+                      <span>In-Game Display Name</span>
+                      <input type="text" id="regDisplay" class="input" placeholder="e.g., Infinity Hero" />
+                    </label>
+                    <label>
+                      <span>Email (optional)</span>
+                      <input type="email" id="regEmail" class="input" placeholder="player@example.com" />
+                    </label>
+                    <label>
+                      <span>Password</span>
+                      <input type="password" id="regPass" class="input" placeholder="Minimum 3 characters" />
+                    </label>
+                    <button class="btn-gold" id="btnDoRegister">Create Account &amp; Activate</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: SETTINGS -->
+        <section class="tab-panel" id="tab-settings">
+          <div class="di3-window">
+            <div class="di3-ear"><span class="ear-glyph">⚙</span></div>
+            <div class="di3-header">
+              <span class="di3-header-title">OPTIONS — INSTALLATION, PROXY DLL &amp; SERVER</span>
+            </div>
+
+            <div class="di3-body">
+              <div class="two-col">
+                <div class="subpanel">
+                  <div class="gold-heading sm">Game Folder &amp; Proxy DLL</div>
+                  <div class="form-grid">
+                    <label>
+                      <span>Disney Infinity 3.0 Folder</span>
+                      <div class="form-row">
+                        <input type="text" id="cfgGameDir" class="input" placeholder="Folder containing DisneyInfinity3.exe" />
+                        <button class="btn-ghost sm" id="btnPickGameDir">Browse...</button>
+                      </div>
+                    </label>
+                    <div class="dll-status-box" id="settingsDllBox">Checking Proxy DLL...</div>
+                    <div class="form-row">
+                      <button class="btn-select sm" id="btnSettingsInstallDll">Install / Update DLL</button>
+                      <button class="btn-ghost danger sm" id="btnSettingsRestoreDll">Restore Original</button>
+                    </div>
+                    <label class="checkbox-field mt-4">
+                      <input type="checkbox" id="cfgAutoLogin" checked />
+                      <span>Automatic Auto-Login (no F9 needed)</span>
+                    </label>
+                    <label class="checkbox-field">
+                      <input type="checkbox" id="cfgDebugConsole" />
+                      <span>Show game debug console</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="subpanel">
+                  <div class="gold-heading sm">Server Connection</div>
+                  <div class="form-grid">
+                    <label>
+                      <span>Server Mode</span>
+                      <select id="cfgServerMode" class="input select">
+                        <option value="local">Embedded Local Server (Host / Solo / LAN)</option>
+                        <option value="remote">Remote Server (Community / Friend HTTPS)</option>
+                      </select>
+                    </label>
+
+                    <div id="localServerOptions" class="form-grid" style="margin-top:0">
+                      <label>
+                        <span>Local Bridge / Server Port</span>
+                        <input type="number" id="cfgLocalPort" class="input" value="28080" min="1024" max="65535" />
+                      </label>
+                      <label class="checkbox-field">
+                        <input type="checkbox" id="cfgAllowLan" />
+                        <span>Allow LAN / VPN connections (<code>0.0.0.0</code>)</span>
+                      </label>
+                      <label>
+                        <span>Optional Public IP / Domain (only needed for router port forwarding)</span>
+                        <input type="text" id="cfgPublicHost" class="input" placeholder="Auto-detected on LAN / Radmin / ZeroTier (leave blank)" />
+                      </label>
+                      <div id="lanShareBox" class="info-banner" style="margin-top:4px">
+                        Detecting LAN / VPN addresses...
+                      </div>
+                    </div>
+
+                    <div id="remoteServerOptions" class="form-grid hidden" style="margin-top:0">
+                      <label>
+                        <span>Remote Server URL</span>
+                        <input type="text" id="cfgRemoteUrl" class="input" placeholder="https://revival.example.com or http://IP:28080" />
+                      </label>
+                      <p class="muted">The app creates a local bridge on <code>127.0.0.1</code> and talks to the remote server over modern TLS/HTTPS.</p>
+                    </div>
+
+                    <button class="btn-gold mt-4" id="btnSaveSettings">Save &amp; Apply Settings</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Authentic Disney Infinity 3.0 Bottom Controller/Key Legend Bar -->
+    <footer class="di3-legend-bar">
+      <div class="legend-left">
+        <span class="legend-item"><span class="kbd-pill">A</span> Select Menu</span>
+        <span class="legend-item"><span class="kbd-pill">▶</span> Play Online (Conditional)</span>
+        <span class="legend-item"><span class="kbd-pill">⬡</span> Submit to Disney synced</span>
+      </div>
+      <div class="legend-right">
+        Disney Infinity 3.0 outside this app runs <strong>100% vanilla offline</strong>.
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal: Publish Toy Box (Authentic DI3 Dialog Style) -->
+  <div class="modal-backdrop hidden" id="publishModal">
+    <div class="di3-window modal-card">
+      <div class="di3-ear"><span class="ear-glyph">⬡</span></div>
+      <div class="di3-header">
+        <span class="di3-header-title">PUBLISH TOY BOX</span>
+        <button class="btn-ghost xs" id="btnClosePublishModal">✕</button>
+      </div>
+      <div class="di3-body">
+        <div class="form-grid" style="margin-top:0">
+          <label>
+            <span>World Name</span>
+            <input type="text" id="pubName" class="input" placeholder="e.g., Star Wars Arena — Final Battle" />
+          </label>
+          <label>
+            <span>Description</span>
+            <textarea id="pubDesc" class="input textarea" rows="3" placeholder="Describe your Toy Box, rules, or challenges..."></textarea>
+          </label>
+          <label>
+            <span>Toy Box File (.json / .bin — optional)</span>
+            <div class="form-row">
+              <input type="text" id="pubBinPath" class="input" placeholder="Tip: use Submit to Disney inside the game for automatic upload!" readonly />
+              <button class="btn-ghost xs" id="btnPickBin">Choose...</button>
+            </div>
+          </label>
+          <label>
+            <span>Image / Poster (optional)</span>
+            <div class="form-row">
+              <input type="text" id="pubImgPath" class="input" placeholder="No image selected" readonly />
+              <button class="btn-ghost xs" id="btnPickImg">Choose...</button>
+            </div>
+          </label>
+          <div class="form-row">
+            <label class="checkbox-field">
+              <input type="checkbox" id="pubPublic" checked />
+              <span>Public</span>
+            </label>
+            <label class="checkbox-field">
+              <input type="checkbox" id="pubFeatured" checked />
+              <span>Featured (1st in-game tab)</span>
+            </label>
+          </div>
+          <div class="modal-actions">
+            <button class="btn-ghost sm" id="btnCancelPublish">Cancel</button>
+            <button class="btn-select sm" id="btnConfirmPublish">Publish World</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Incoming Multiplayer Invite (1-Click Accept / Decline) -->
+  <div class="modal-backdrop hidden" id="inviteReceivedModal">
+    <div class="di3-window modal-card invite-modal-card">
+      <div class="di3-ear"><span class="ear-glyph">✉</span></div>
+      <div class="di3-header">
+        <span class="di3-header-title">MULTIPLAYER INVITE RECEIVED</span>
+        <span class="pill gold" id="inviteModalCode">XXX-XXX</span>
+      </div>
+      <div class="di3-body">
+        <div style="font-size:18px;font-weight:900;color:#fff;line-height:1.3" id="inviteModalHeadline">
+          You received a Toy Box invite!
+        </div>
+        <p class="muted mt-8" style="font-size:13.5px;color:#dff2ff" id="inviteModalSub">
+          Click Accept to join the world right away (or accept directly in the native in-game popup!).
+        </p>
+        <div class="modal-actions mt-18">
+          <button class="btn-ghost danger sm" id="btnDeclineIncomingInvite">Decline</button>
+          <button class="btn-gold sm" id="btnAcceptIncomingInvite">⚡ Accept &amp; Join World</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="app.js"></script>
+</body>
+</html>
