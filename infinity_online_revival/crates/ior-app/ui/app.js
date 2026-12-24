@@ -218,6 +218,8 @@ async function refreshDashboard() {
     const pubHostEl = document.getElementById("cfgPublicHost");
     if (pubHostEl) pubHostEl.value = d.config.public_host || "";
     document.getElementById("cfgRemoteUrl").value = d.config.remote_url;
+    const dispEl = document.getElementById("cfgDisplayMode");
+    if (dispEl) dispEl.value = d.config.display_mode || "borderless";
     document.getElementById("cfgAutoLogin").checked = d.config.auto_login;
     document.getElementById("cfgDebugConsole").checked = d.config.debug_console;
     toggleServerModeFields();
@@ -1011,6 +1013,7 @@ document.addEventListener("DOMContentLoaded", () => {
         allow_lan: document.getElementById("cfgAllowLan").checked,
         public_host: document.getElementById("cfgPublicHost")?.value.trim() || "",
         remote_url: document.getElementById("cfgRemoteUrl").value.trim(),
+        display_mode: document.getElementById("cfgDisplayMode")?.value || "borderless",
         auto_login: document.getElementById("cfgAutoLogin").checked,
         debug_console: document.getElementById("cfgDebugConsole").checked,
         active_username: dashboard?.active_session?.user?.username || "Player1",

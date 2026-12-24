@@ -188,6 +188,30 @@ fn solo_slot_rect(slot: u32) -> (i32, i32, i32, i32) {
     }
 }
 
+fn borderless_rect() -> (i32, i32, i32, i32) {
+    const SM_CXSCREEN: i32 = 0;
+    const SM_CYSCREEN: i32 = 1;
+    let scr_w = unsafe { GetSystemMetrics(SM_CXSCREEN) }.max(1280);
+    let scr_h = unsafe { GetSystemMetrics(SM_CYSCREEN) }.max(720);
+    (0, 0, scr_w, scr_h)
+}
+
+fn centered_window_rect() -> (i32, i32, i32, i32) {
+    const SM_CXSCREEN: i32 = 0;
+    const SM_CYSCREEN: i32 = 1;
+    let scr_w = unsafe { GetSystemMetrics(SM_CXSCREEN) }.max(1280);
+    let scr_h = unsafe { GetSystemMetrics(SM_CYSCREEN) }.max(720);
+    let win_w = ((scr_w * 4) / 5).clamp(1024, 1600);
+    let win_h = ((win_w * 9) / 16).min(scr_h - 80).max(576);
+    let win_x = ((scr_w - win_w) / 2).max(0);
+    let win_y = ((scr_h - win_h) / 2).max(0);
+    (win_x, win_y, win_w, win_h)
+}
+
+fn default_display_mode() -> String {
+    "borderless".to_string()
+}
+
 fn launch_elevated_win32(exe_path: &Path, work_dir: &Path) -> Result<(isize, u32)> {
     const SEE_MASK_NOCLOSEPROCESS: u32 = 0x0000_0040;
     const SW_SHOWNORMAL: i32 = 1;
@@ -295,6 +319,8 @@ pub struct AppConfig {
     pub remote_url: String,
     pub auto_login: bool,
     pub debug_console: bool,
+    #[serde(default = "default_display_mode")]
+    pub display_mode: String, // "borderless" | "windowed" | "fullscreen"
     pub active_username: String,
 }
 
@@ -309,6 +335,7 @@ impl Default for AppConfig {
             remote_url: "https://revival.example.com".to_string(),
             auto_login: true,
             debug_console: false,
+            display_mode: default_display_mode(),
             active_username: "Player1".to_string(),
         }
     }
@@ -846,6 +873,7 @@ async fn spawn_game_instance(
     slot: u32,
     sess: &AuthSession,
     windowed: bool,
+    borderless: bool,
     rect: Option<(i32, i32, i32, i32)>,
     appdata_override: Option<PathBuf>,
 ) -> Result<u32, String> {
@@ -908,6 +936,7 @@ async fn spawn_game_instance(
         .env("IOR_ACCOUNT_TOKEN", &sess.launcher_token)
         .env("IOR_INSTANCE_ID", slot.to_string())
         .env("IOR_WINDOWED", if windowed { "1" } else { "0" })
+        .env("IOR_BORDERLESS", if borderless { "1" } else { "0" })
         .env("IOR_WIN_X", win_x.to_string())
         .env("IOR_WIN_Y", win_y.to_string())
         .env("IOR_WIN_W", win_w.to_string())
@@ -936,7 +965,13 @@ async fn spawn_game_instance(
                 slot,
                 pid,
                 sess.user.display_name,
-                if windowed { format!("{}x{}", win_w, win_h) } else { "Normal".to_string() },
+                if borderless {
+                    format!("Borderless {}x{}", win_w, win_h)
+                } else if windowed {
+                    format!("Windowed {}x{}", win_w, win_h)
+                } else {
+                    "Fullscreen".to_string()
+                },
                 natneg_host,
                 natneg_port
             ));
@@ -947,7 +982,7 @@ async fn spawn_game_instance(
             let ticket_path = Path::new(&cfg.game_dir).join(&ticket_name);
             let expires_at = chrono::Utc::now().timestamp() + 25;
             let ticket_content = format!(
-                "[Ticket]\r\nExpiresAt={}\r\nLauncherPid={}\r\nHost=127.0.0.1\r\nPort={}\r\nNatNegHost={}\r\nNatNegPort={}\r\nUseHTTPS=0\r\nAutoLogin={}\r\nDebugConsole={}\r\nEnableLog=1\r\nLogPath={}\r\nUser={}\r\nToken={}\r\nInstanceId={}\r\nWindowed={}\r\nWinX={}\r\nWinY={}\r\nWinW={}\r\nWinH={}\r\nAppDataOverride={}\r\n",
+                "[Ticket]\r\nExpiresAt={}\r\nLauncherPid={}\r\nHost=127.0.0.1\r\nPort={}\r\nNatNegHost={}\r\nNatNegPort={}\r\nUseHTTPS=0\r\nAutoLogin={}\r\nDebugConsole={}\r\nEnableLog=1\r\nLogPath={}\r\nUser={}\r\nToken={}\r\nInstanceId={}\r\nWindowed={}\r\nBorderless={}\r\nWinX={}\r\nWinY={}\r\nWinW={}\r\nWinH={}\r\nAppDataOverride={}\r\n",
                 expires_at,
                 std::process::id(),
                 port,
@@ -960,6 +995,7 @@ async fn spawn_game_instance(
                 sess.launcher_token,
                 slot,
                 if windowed { 1 } else { 0 },
+                if borderless { 1 } else { 0 },
                 win_x,
                 win_y,
                 win_w,
@@ -985,7 +1021,13 @@ async fn spawn_game_instance(
                         slot,
                         pid,
                         sess.user.display_name,
-                        if windowed { format!("{}x{}", win_w, win_h) } else { "Normal".to_string() },
+                        if borderless {
+                    format!("Borderless {}x{}", win_w, win_h)
+                } else if windowed {
+                    format!("Windowed {}x{}", win_w, win_h)
+                } else {
+                    "Fullscreen".to_string()
+                },
                         natneg_host,
                         natneg_port
                     ));
@@ -1235,7 +1277,13 @@ async fn launch_game_online(state: State<'_, LauncherState>) -> Result<u32, Stri
         .unwrap()
         .clone()
         .ok_or_else(|| "Sign in or create an account before playing online.".to_string())?;
-    spawn_game_instance(&state, 1, &sess, false, None, None).await
+    let display_mode = state.config.lock().unwrap().display_mode.clone();
+    let (windowed, borderless, rect) = match display_mode.as_str() {
+        "borderless" => (true, true, Some(borderless_rect())),
+        "windowed" => (true, false, Some(centered_window_rect())),
+        _ => (false, false, None),
+    };
+    spawn_game_instance(&state, 1, &sess, windowed, borderless, rect, None).await
 }
 
 #[tauri::command]
@@ -1253,7 +1301,7 @@ async fn launch_solo_test_instance(
             .unwrap()
             .clone()
             .ok_or_else(|| "Sign in or create an account before launching the Host.".to_string())?;
-        return spawn_game_instance(&state, 1, &sess, true, Some(rect), None).await;
+        return spawn_game_instance(&state, 1, &sess, true, false, Some(rect), None).await;
     }
 
     // Slot 2: isolated Player2 test account + separate AppData saves + right half of screen
@@ -1307,7 +1355,7 @@ async fn launch_solo_test_instance(
     };
 
     let isolated_appdata = state.data_dir.join("instance_2_appdata");
-    spawn_game_instance(&state, 2, &p2_sess, true, Some(rect), Some(isolated_appdata)).await
+    spawn_game_instance(&state, 2, &p2_sess, true, false, Some(rect), Some(isolated_appdata)).await
 }
 
 // --- Accounts (works seamlessly in BOTH Local & Remote modes!) ---

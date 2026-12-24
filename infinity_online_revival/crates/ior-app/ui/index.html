@@ -462,6 +462,14 @@
                       <button class="btn-select sm" id="btnSettingsInstallDll">Install / Update DLL</button>
                       <button class="btn-ghost danger sm" id="btnSettingsRestoreDll">Restore Original</button>
                     </div>
+                    <label class="mt-4">
+                      <span>Display Mode</span>
+                      <select id="cfgDisplayMode" class="input select">
+                        <option value="borderless">Borderless Fullscreen (Recommended — No Alt+Tab Minimize)</option>
+                        <option value="windowed">Windowed</option>
+                        <option value="fullscreen">Exclusive Fullscreen (Game Default)</option>
+                      </select>
+                    </label>
                     <label class="checkbox-field mt-4">
                       <input type="checkbox" id="cfgAutoLogin" checked />
                       <span>Automatic Auto-Login (no F9 needed)</span>

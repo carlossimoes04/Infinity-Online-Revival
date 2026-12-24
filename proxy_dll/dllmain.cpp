@@ -50,9 +50,10 @@ struct Config {
     std::string accountUser = "Player1";
     std::string accountPass = "devpass";
 
-    // Multi-instance / Solo 2-Instance side-by-side test configuration
+    // Multi-instance / Display Mode configuration
     uint32_t instanceId = 1;
     bool windowed = false;
+    bool borderless = false;
     int winX = 0;
     int winY = 0;
     int winW = 960;
@@ -171,11 +172,14 @@ HANDLE g_signalingThread = nullptr;
 using PFN_PeekMessageW     = decltype(&PeekMessageW);
 using PFN_CreateWindowExW  = decltype(&CreateWindowExW);
 using PFN_SetWindowPos     = decltype(&SetWindowPos);
+using PFN_ShowWindow       = decltype(&ShowWindow);
 using PFN_RegQueryValueExA = decltype(&RegQueryValueExA);
 using PFN_CreateMutexA     = decltype(&CreateMutexA);
 using PFN_GetProcAddress   = decltype(&GetProcAddress);
 using PFN_SHGetFolderPathA = HRESULT (WINAPI*)(HWND, int, HANDLE, DWORD, LPSTR);
 using PFN_D3D11CreateDeviceAndSwapChain = decltype(&D3D11CreateDeviceAndSwapChain);
+using PFN_SwapChainSetFullscreenState = HRESULT (STDMETHODCALLTYPE*)(IDXGISwapChain*, BOOL, IDXGIOutput*);
+using PFN_SwapChainGetFullscreenState = HRESULT (STDMETHODCALLTYPE*)(IDXGISwapChain*, BOOL*, IDXGIOutput**);
 
 using PFN_WinHttpConnect     = decltype(&WinHttpConnect);
 using PFN_WinHttpOpenRequest = decltype(&WinHttpOpenRequest);
@@ -193,11 +197,16 @@ using PFN_WSASendTo     = int (WSAAPI*)(SOCKET, LPWSABUF, DWORD, LPDWORD, DWORD,
 PFN_PeekMessageW     orig_PeekMessageW = nullptr;
 PFN_CreateWindowExW  orig_CreateWindowExW = nullptr;
 PFN_SetWindowPos     orig_SetWindowPos = nullptr;
+PFN_ShowWindow       orig_ShowWindow = nullptr;
 PFN_RegQueryValueExA orig_RegQueryValueExA = nullptr;
 PFN_CreateMutexA     orig_CreateMutexA = nullptr;
 PFN_GetProcAddress   orig_GetProcAddress = nullptr;
 PFN_SHGetFolderPathA orig_SHGetFolderPathA = nullptr;
 PFN_D3D11CreateDeviceAndSwapChain orig_D3D11CreateDeviceAndSwapChain = nullptr;
+PFN_SwapChainSetFullscreenState orig_SwapChainSetFullscreenState = nullptr;
+PFN_SwapChainGetFullscreenState orig_SwapChainGetFullscreenState = nullptr;
+std::atomic<bool> g_spoofedFullscreen{false};
+std::atomic<int> g_fsBlockLogCount{0};
 
 PFN_WinHttpConnect     orig_WinHttpConnect = nullptr;
 PFN_WinHttpOpenRequest orig_WinHttpOpenRequest = nullptr;
@@ -719,8 +728,21 @@ void Logf(const char* fmt, ...) {
 
     std::lock_guard<std::mutex> lock(g_logMutex);
     if (g_logFile) {
-        fputs(line, g_logFile);
-        fflush(g_logFile);
+        static constexpr size_t kMaxLogBytes = 2 * 1024 * 1024; // 2 MB hard safety cap
+        static size_t s_logBytesWritten = 0;
+        static bool s_logCapped = false;
+        if (!s_logCapped) {
+            size_t len = strlen(line);
+            if (s_logBytesWritten + len > kMaxLogBytes) {
+                fputs("[LOG] File size cap (2 MB) reached; suppressing further file logs.\n", g_logFile);
+                fflush(g_logFile);
+                s_logCapped = true;
+            } else {
+                fwrite(line, 1, len, g_logFile);
+                fflush(g_logFile);
+                s_logBytesWritten += len;
+            }
+        }
     }
     if (g_cfg.enableConsole) {
         fputs(line, stdout);
@@ -773,6 +795,7 @@ void LoadConfigFromEnv() {
         if (id >= 1 && id <= 16) g_cfg.instanceId = static_cast<uint32_t>(id);
     }
     if (GetEnvW(L"IOR_WINDOWED", val)) g_cfg.windowed = (val == L"1");
+    if (GetEnvW(L"IOR_BORDERLESS", val)) g_cfg.borderless = (val == L"1");
     if (GetEnvW(L"IOR_WIN_X", val) && !val.empty()) g_cfg.winX = _wtoi(val.c_str());
     if (GetEnvW(L"IOR_WIN_Y", val) && !val.empty()) g_cfg.winY = _wtoi(val.c_str());
     if (GetEnvW(L"IOR_WIN_W", val) && !val.empty()) {
@@ -846,6 +869,7 @@ bool TryConsumeLaunchTicket(const std::wstring& exeDir) {
     int enableLog  = GetPrivateProfileIntW(L"Ticket", L"EnableLog", 1, ticketPath.c_str());
     int instId     = GetPrivateProfileIntW(L"Ticket", L"InstanceId", 1, ticketPath.c_str());
     int windowed   = GetPrivateProfileIntW(L"Ticket", L"Windowed", 0, ticketPath.c_str());
+    int borderless = GetPrivateProfileIntW(L"Ticket", L"Borderless", 0, ticketPath.c_str());
     int winX       = static_cast<int>(GetPrivateProfileIntW(L"Ticket", L"WinX", 0, ticketPath.c_str()));
     int winY       = static_cast<int>(GetPrivateProfileIntW(L"Ticket", L"WinY", 0, ticketPath.c_str()));
     int winW       = static_cast<int>(GetPrivateProfileIntW(L"Ticket", L"WinW", 960, ticketPath.c_str()));
@@ -879,6 +903,7 @@ bool TryConsumeLaunchTicket(const std::wstring& exeDir) {
     if (tokBuf[0])  g_cfg.accountPass = WideToUtf8(tokBuf);
     if (instId >= 1 && instId <= 16) g_cfg.instanceId = static_cast<uint32_t>(instId);
     g_cfg.windowed = (windowed != 0);
+    g_cfg.borderless = (borderless != 0);
     g_cfg.winX = winX;
     g_cfg.winY = winY;
     if (winW >= 320) g_cfg.winW = winW;
@@ -1383,6 +1408,63 @@ HRESULT WINAPI Hook_SHGetFolderPathA(HWND hwnd, int csidl, HANDLE hToken, DWORD 
     return orig_SHGetFolderPathA(hwnd, csidl, hToken, dwFlags, pszPath);
 }
 
+HRESULT STDMETHODCALLTYPE Hook_SwapChainSetFullscreenState(
+    IDXGISwapChain* self,
+    BOOL Fullscreen,
+    IDXGIOutput* pTarget)
+{
+    if (g_cfg.windowed) {
+        if (Fullscreen) {
+            g_spoofedFullscreen.store(true);
+            if (g_fsBlockLogCount.fetch_add(1) < 3) {
+                Logf("[DISPLAY] Intercepted SetFullscreenState(TRUE) -> keeping %s windowed swapchain!",
+                     g_cfg.borderless ? "Borderless" : "Windowed");
+            }
+            return S_OK;
+        } else {
+            g_spoofedFullscreen.store(false);
+            return S_OK;
+        }
+    }
+    return orig_SwapChainSetFullscreenState
+        ? orig_SwapChainSetFullscreenState(self, Fullscreen, pTarget)
+        : S_OK;
+}
+
+HRESULT STDMETHODCALLTYPE Hook_SwapChainGetFullscreenState(
+    IDXGISwapChain* self,
+    BOOL* pFullscreen,
+    IDXGIOutput** ppTarget)
+{
+    if (g_cfg.windowed && g_spoofedFullscreen.load()) {
+        if (pFullscreen) *pFullscreen = TRUE;
+        if (ppTarget) {
+            *ppTarget = nullptr;
+            if (self) {
+                self->GetContainingOutput(ppTarget);
+            }
+        }
+        return S_OK;
+    }
+    return orig_SwapChainGetFullscreenState
+        ? orig_SwapChainGetFullscreenState(self, pFullscreen, ppTarget)
+        : S_OK;
+}
+
+BOOL WINAPI Hook_ShowWindow(HWND hWnd, int nCmdShow) {
+    if (g_cfg.windowed && g_cfg.borderless && hWnd && hWnd == g_gameHwnd.load()) {
+        if (nCmdShow == SW_MINIMIZE || nCmdShow == SW_SHOWMINIMIZED ||
+            nCmdShow == SW_SHOWMINNOACTIVE || nCmdShow == SW_FORCEMINIMIZE) {
+            static std::atomic<int> s_showWinLogCount{0};
+            if (s_showWinLogCount.fetch_add(1) < 5) {
+                Logf("[DISPLAY] Blocked ShowWindow(nCmdShow=%d) minimize on Borderless window!", nCmdShow);
+            }
+            return TRUE;
+        }
+    }
+    return orig_ShowWindow ? orig_ShowWindow(hWnd, nCmdShow) : ShowWindow(hWnd, nCmdShow);
+}
+
 HRESULT WINAPI Hook_D3D11CreateDeviceAndSwapChain(
     IDXGIAdapter* pAdapter,
     D3D_DRIVER_TYPE DriverType,
@@ -1401,21 +1483,59 @@ HRESULT WINAPI Hook_D3D11CreateDeviceAndSwapChain(
     const DXGI_SWAP_CHAIN_DESC* useDesc = pSwapChainDesc;
     if (g_cfg.windowed && pSwapChainDesc) {
         descCopy = *pSwapChainDesc;
+        if (!descCopy.Windowed) {
+            g_spoofedFullscreen.store(true);
+        }
         descCopy.Windowed = TRUE;
         if (g_cfg.winW >= 320 && g_cfg.winH >= 240) {
-            if (descCopy.BufferDesc.Width > static_cast<UINT>(g_cfg.winW) ||
-                descCopy.BufferDesc.Height > static_cast<UINT>(g_cfg.winH)) {
+            if (g_cfg.borderless) {
+                descCopy.BufferDesc.Width = static_cast<UINT>(g_cfg.winW);
+                descCopy.BufferDesc.Height = static_cast<UINT>(g_cfg.winH);
+            } else if (descCopy.BufferDesc.Width > static_cast<UINT>(g_cfg.winW) ||
+                       descCopy.BufferDesc.Height > static_cast<UINT>(g_cfg.winH)) {
                 descCopy.BufferDesc.Width = static_cast<UINT>(g_cfg.winW);
                 descCopy.BufferDesc.Height = static_cast<UINT>(g_cfg.winH);
             }
         }
         useDesc = &descCopy;
-        Logf("[SOLO-2X] D3D11CreateDeviceAndSwapChain -> forcado Windowed=TRUE (%ux%u)",
-             descCopy.BufferDesc.Width, descCopy.BufferDesc.Height);
+        if (descCopy.OutputWindow) {
+            g_gameHwnd.store(descCopy.OutputWindow);
+        }
+        Logf("[DISPLAY] D3D11CreateDeviceAndSwapChain -> Windowed=TRUE, Borderless=%d (%ux%u, outHwnd=%p)",
+             g_cfg.borderless ? 1 : 0, descCopy.BufferDesc.Width, descCopy.BufferDesc.Height, descCopy.OutputWindow);
     }
-    return orig_D3D11CreateDeviceAndSwapChain(
+    HRESULT hr = orig_D3D11CreateDeviceAndSwapChain(
         pAdapter, DriverType, Software, Flags, pFeatureLevels, FeatureLevels,
         SDKVersion, useDesc, ppSwapChain, ppDevice, pFeatureLevel, ppImmediateContext);
+    if (SUCCEEDED(hr) && g_cfg.windowed && ppSwapChain && *ppSwapChain) {
+        // Hook BOTH SetFullscreenState (vtable[10]) AND GetFullscreenState (vtable[11])
+        // so the swapchain stays truly windowed without making the engine's render loop spin!
+        auto** vtable = *reinterpret_cast<void***>(*ppSwapChain);
+        if (vtable) {
+            DWORD oldProt = 0;
+            if (VirtualProtect(&vtable[10], sizeof(void*) * 2, PAGE_READWRITE, &oldProt)) {
+                if (vtable[10] != reinterpret_cast<void*>(&Hook_SwapChainSetFullscreenState)) {
+                    if (!orig_SwapChainSetFullscreenState) {
+                        orig_SwapChainSetFullscreenState =
+                            reinterpret_cast<PFN_SwapChainSetFullscreenState>(vtable[10]);
+                    }
+                    vtable[10] = reinterpret_cast<void*>(&Hook_SwapChainSetFullscreenState);
+                }
+                if (vtable[11] != reinterpret_cast<void*>(&Hook_SwapChainGetFullscreenState)) {
+                    if (!orig_SwapChainGetFullscreenState) {
+                        orig_SwapChainGetFullscreenState =
+                            reinterpret_cast<PFN_SwapChainGetFullscreenState>(vtable[11]);
+                    }
+                    vtable[11] = reinterpret_cast<void*>(&Hook_SwapChainGetFullscreenState);
+                }
+                VirtualProtect(&vtable[10], sizeof(void*) * 2, oldProt, &oldProt);
+                Logf("[DISPLAY] Hooked IDXGISwapChain SetFullscreenState=%p GetFullscreenState=%p",
+                     reinterpret_cast<void*>(orig_SwapChainSetFullscreenState),
+                     reinterpret_cast<void*>(orig_SwapChainGetFullscreenState));
+            }
+        }
+    }
+    return hr;
 }
 
 FARPROC WINAPI Hook_GetProcAddress(HMODULE hModule, LPCSTR lpProcName) {
@@ -1480,17 +1600,22 @@ HWND WINAPI Hook_CreateWindowExW(
         std::wstring titleW(lpWindowName);
         std::wstring lowerTitle = ToLowerW(titleW);
         if (lowerTitle.find(L"infinity") != std::wstring::npos || lowerTitle.find(L"disney") != std::wstring::npos) {
-            std::wstring customTitle = L"Disney Infinity 3.0 — [" + Utf8ToWide(g_cfg.accountUser) +
-                                       L"] (Instancia " + std::to_wstring(g_cfg.instanceId) + L")";
+            std::wstring customTitle = (g_cfg.instanceId > 1)
+                ? (L"Disney Infinity 3.0 — [" + Utf8ToWide(g_cfg.accountUser) +
+                   L"] (Instance " + std::to_wstring(g_cfg.instanceId) + L")")
+                : titleW;
             DWORD newExStyle = dwExStyle & ~WS_EX_TOPMOST;
-            DWORD newStyle = (dwStyle & ~WS_POPUP) | WS_OVERLAPPEDWINDOW | WS_VISIBLE;
+            DWORD newStyle = g_cfg.borderless
+                ? (WS_POPUP | WS_VISIBLE | WS_CLIPSIBLINGS | WS_CLIPCHILDREN)
+                : ((dwStyle & ~WS_POPUP) | WS_OVERLAPPEDWINDOW | WS_VISIBLE);
             HWND hwnd = orig_CreateWindowExW(
                 newExStyle, lpClassName, customTitle.c_str(), newStyle,
                 g_cfg.winX, g_cfg.winY, g_cfg.winW, g_cfg.winH,
                 hWndParent, hMenu, hInstance, lpParam);
             if (hwnd) {
                 g_gameHwnd.store(hwnd);
-                Logf("[SOLO-2X] CreateWindowExW ajustado -> (%d,%d %dx%d) hwnd=%p",
+                Logf("[DISPLAY] CreateWindowExW (%s) -> (%d,%d %dx%d) hwnd=%p",
+                     g_cfg.borderless ? "Borderless" : "Windowed",
                      g_cfg.winX, g_cfg.winY, g_cfg.winW, g_cfg.winH, hwnd);
             }
             return hwnd;
@@ -1501,17 +1626,27 @@ HWND WINAPI Hook_CreateWindowExW(
 
 BOOL WINAPI Hook_SetWindowPos(HWND hWnd, HWND hWndInsertAfter, int X, int Y, int cx, int cy, UINT uFlags) {
     if (g_cfg.windowed && hWnd && hWnd == g_gameHwnd.load()) {
-        int scrW = GetSystemMetrics(SM_CXSCREEN);
-        int scrH = GetSystemMetrics(SM_CYSCREEN);
-        // Clamp any fullscreen-style takeover back to our side-by-side slot rectangle
-        if ((!(uFlags & SWP_NOSIZE) && (cx >= scrW - 16 || cy >= scrH - 40)) ||
-            hWndInsertAfter == HWND_TOPMOST) {
-            hWndInsertAfter = HWND_NOTOPMOST;
-            X = g_cfg.winX;
-            Y = g_cfg.winY;
-            cx = g_cfg.winW;
-            cy = g_cfg.winH;
-            uFlags &= ~(SWP_NOSIZE | SWP_NOMOVE);
+        if (g_cfg.borderless) {
+            if (hWndInsertAfter == HWND_TOPMOST) hWndInsertAfter = HWND_NOTOPMOST;
+            if (!(uFlags & SWP_NOSIZE) || !(uFlags & SWP_NOMOVE)) {
+                X = g_cfg.winX;
+                Y = g_cfg.winY;
+                cx = g_cfg.winW;
+                cy = g_cfg.winH;
+            }
+        } else {
+            int scrW = GetSystemMetrics(SM_CXSCREEN);
+            int scrH = GetSystemMetrics(SM_CYSCREEN);
+            // Prevent exclusive-fullscreen takeover; keep normal windowed drag/move working
+            if ((!(uFlags & SWP_NOSIZE) && (cx >= scrW - 16 || cy >= scrH - 40)) ||
+                hWndInsertAfter == HWND_TOPMOST) {
+                hWndInsertAfter = HWND_NOTOPMOST;
+                X = g_cfg.winX;
+                Y = g_cfg.winY;
+                cx = g_cfg.winW;
+                cy = g_cfg.winH;
+                uFlags &= ~(SWP_NOSIZE | SWP_NOMOVE);
+            }
         }
     }
     return orig_SetWindowPos(hWnd, hWndInsertAfter, X, Y, cx, cy, uFlags);
@@ -2333,8 +2468,9 @@ void InitializeMod() {
         bool r1 = HookIAT(exeMod, "ADVAPI32.dll", "RegQueryValueExA", reinterpret_cast<void*>(&Hook_RegQueryValueExA), reinterpret_cast<void**>(&orig_RegQueryValueExA));
         bool w1 = HookIAT(exeMod, "USER32.dll", "CreateWindowExW", reinterpret_cast<void*>(&Hook_CreateWindowExW), reinterpret_cast<void**>(&orig_CreateWindowExW));
         bool w2 = HookIAT(exeMod, "USER32.dll", "SetWindowPos", reinterpret_cast<void*>(&Hook_SetWindowPos), reinterpret_cast<void**>(&orig_SetWindowPos));
-        Logf("[IAT] SOLO-2X: CreateMutexA=%d GetProcAddress=%d RegQuery=%d CreateWin=%d SetWinPos=%d",
-             k1, k2, r1, w1, w2);
+        bool w3 = HookIAT(exeMod, "USER32.dll", "ShowWindow", reinterpret_cast<void*>(&Hook_ShowWindow), reinterpret_cast<void**>(&orig_ShowWindow));
+        Logf("[IAT] DISPLAY/SOLO: CreateMutexA=%d GetProcAddress=%d RegQuery=%d CreateWin=%d SetWinPos=%d ShowWin=%d",
+             k1, k2, r1, w1, w2, w3);
     }
 
     ApplyDynamicPatches(exeMod);
