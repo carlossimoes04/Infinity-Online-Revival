@@ -221,6 +221,8 @@ async function refreshDashboard() {
     const dispEl = document.getElementById("cfgDisplayMode");
     if (dispEl) dispEl.value = d.config.display_mode || "borderless";
     document.getElementById("cfgAutoLogin").checked = d.config.auto_login;
+    const uatEl = document.getElementById("cfgUnlockAllToys");
+    if (uatEl) uatEl.checked = Boolean(d.config.unlock_all_toys);
     document.getElementById("cfgDebugConsole").checked = d.config.debug_console;
     toggleServerModeFields();
   }
@@ -1015,6 +1017,7 @@ document.addEventListener("DOMContentLoaded", () => {
         remote_url: document.getElementById("cfgRemoteUrl").value.trim(),
         display_mode: document.getElementById("cfgDisplayMode")?.value || "borderless",
         auto_login: document.getElementById("cfgAutoLogin").checked,
+        unlock_all_toys: document.getElementById("cfgUnlockAllToys")?.checked || false,
         debug_console: document.getElementById("cfgDebugConsole").checked,
         active_username: dashboard?.active_session?.user?.username || "Player1",
       };

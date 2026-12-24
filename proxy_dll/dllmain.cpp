@@ -46,6 +46,7 @@ struct Config {
     bool acceptCustomServerSig = true;
 
     bool autoLogin = true;
+    bool unlockAllToys = false;
     std::wstring logPathOverride;
     std::string accountUser = "Player1";
     std::string accountPass = "devpass";
@@ -125,6 +126,8 @@ using PFN_UIMgrAddScreen = int (__thiscall*)(void* mgr, void* desc);
 using PFN_UIMgrCallScreenFunc = void (__thiscall*)(void* mgr, void* retRefOut, int handle, const char* fnName, void* argTbl, int extra0);
 using PFN_LuaUnref = void (__cdecl*)(void* L, int ref);
 using PFN_LuaGCheckCode = int (__cdecl*)(void* proto);
+using PFN_InvItemGetState = uint8_t (__thiscall*)(void* invItem);
+using PFN_LockGetState = uint8_t (__thiscall*)(void* lockObj, int playerSlot, uint8_t a2, uint8_t a3);
 
 PFN_LuaCFunc g_fnInitiateDisneyID = nullptr;
 PFN_LuaCFunc g_fnLuaReturnTrue = nullptr;
@@ -134,6 +137,33 @@ PFN_LuaCFunc g_origLockGame = nullptr;
 PFN_LuaCFunc g_origUnlockGame = nullptr;
 PFN_LuaGCheckCode g_fnOrigLuaGCheckCode = nullptr;
 PFN_LuaToInteger g_fnLuaToInteger = nullptr;
+void** g_ppLockManager = nullptr;
+PFN_InvItemGetState g_origInvItemGetState = nullptr;
+PFN_LockGetState g_origLockGetState = nullptr;
+
+uint8_t __fastcall Hook_InvItemGetState(void* self, void* /*edx*/) {
+    uint8_t st = g_origInvItemGetState ? g_origInvItemGetState(self) : 0;
+    if (g_cfg.unlockAllToys && st >= 1 && st <= 5) {
+        return 6; // LockState_AVAILABLE (read-only virtual unlock; never writes to save)
+    }
+    return st;
+}
+
+uint8_t __fastcall Hook_LockGetState(void* self, void* /*edx*/, int playerSlot, uint8_t a2, uint8_t a3) {
+    uint8_t st = g_origLockGetState ? g_origLockGetState(self, playerSlot, a2, a3) : 0;
+    if (!g_cfg.unlockAllToys || st < 1 || st > 5) {
+        return st;
+    }
+    // Preserve Play Set story/mission locks while inside a Play Set
+    if (g_ppLockManager && *g_ppLockManager) {
+        uint8_t inPlayset = *(reinterpret_cast<uint8_t*>(*g_ppLockManager) + 0x8D);
+        uint32_t lockPlaysetHash = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x40);
+        if (inPlayset != 0 && lockPlaysetHash != 0) {
+            return st;
+        }
+    }
+    return 6; // LockState_AVAILABLE (read-only virtual unlock; never writes to save)
+}
 PFN_SendAuthenticateRequest g_fnSendAuth = nullptr;
 PFN_GetDIDLoginState g_fnGetDidState = nullptr;
 void** g_ppOnlineManager = nullptr;
@@ -782,9 +812,10 @@ void LoadConfigFromEnv() {
         if (p > 0 && p <= 65535) g_cfg.natnegPort = static_cast<uint16_t>(p);
     }
 
-    if (GetEnvW(L"IOR_USE_HTTPS", val))     g_cfg.useHttps      = (val == L"1");
-    if (GetEnvW(L"IOR_AUTO_LOGIN", val))    g_cfg.autoLogin     = (val != L"0");
-    if (GetEnvW(L"IOR_DEBUG_CONSOLE", val)) g_cfg.enableConsole = (val == L"1");
+    if (GetEnvW(L"IOR_USE_HTTPS", val))       g_cfg.useHttps      = (val == L"1");
+    if (GetEnvW(L"IOR_AUTO_LOGIN", val))      g_cfg.autoLogin     = (val != L"0");
+    if (GetEnvW(L"IOR_UNLOCK_ALL_TOYS", val)) g_cfg.unlockAllToys = (val == L"1");
+    if (GetEnvW(L"IOR_DEBUG_CONSOLE", val))   g_cfg.enableConsole = (val == L"1");
     if (GetEnvW(L"IOR_ENABLE_LOG", val))    g_cfg.enableLog     = (val != L"0");
     if (GetEnvW(L"IOR_LOG_PATH", val) && !val.empty()) g_cfg.logPathOverride = val;
     if (GetEnvW(L"IOR_ACCOUNT_USER", val) && !val.empty())  g_cfg.accountUser = WideToUtf8(val.c_str());
@@ -863,9 +894,10 @@ bool TryConsumeLaunchTicket(const std::wstring& exeDir) {
     int port       = GetPrivateProfileIntW(L"Ticket", L"Port", 28080, ticketPath.c_str());
     GetPrivateProfileStringW(L"Ticket", L"NatNegHost", hostBuf, nnHostBuf, 256, ticketPath.c_str());
     int nnPort     = GetPrivateProfileIntW(L"Ticket", L"NatNegPort", port + 1, ticketPath.c_str());
-    int useHttps   = GetPrivateProfileIntW(L"Ticket", L"UseHTTPS", 0, ticketPath.c_str());
-    int autoLogin  = GetPrivateProfileIntW(L"Ticket", L"AutoLogin", 1, ticketPath.c_str());
-    int dbgConsole = GetPrivateProfileIntW(L"Ticket", L"DebugConsole", 0, ticketPath.c_str());
+    int useHttps      = GetPrivateProfileIntW(L"Ticket", L"UseHTTPS", 0, ticketPath.c_str());
+    int autoLogin     = GetPrivateProfileIntW(L"Ticket", L"AutoLogin", 1, ticketPath.c_str());
+    int unlockAllToys = GetPrivateProfileIntW(L"Ticket", L"UnlockAllToys", 0, ticketPath.c_str());
+    int dbgConsole    = GetPrivateProfileIntW(L"Ticket", L"DebugConsole", 0, ticketPath.c_str());
     int enableLog  = GetPrivateProfileIntW(L"Ticket", L"EnableLog", 1, ticketPath.c_str());
     int instId     = GetPrivateProfileIntW(L"Ticket", L"InstanceId", 1, ticketPath.c_str());
     int windowed   = GetPrivateProfileIntW(L"Ticket", L"Windowed", 0, ticketPath.c_str());
@@ -896,6 +928,7 @@ bool TryConsumeLaunchTicket(const std::wstring& exeDir) {
         : static_cast<uint16_t>(g_cfg.serverPort + 1);
     g_cfg.useHttps        = (useHttps != 0);
     g_cfg.autoLogin       = (autoLogin != 0);
+    g_cfg.unlockAllToys   = (unlockAllToys != 0);
     g_cfg.enableConsole   = (dbgConsole != 0);
     g_cfg.enableLog       = (enableLog != 0);
     g_cfg.logPathOverride = logBuf;
@@ -2173,6 +2206,140 @@ void ApplyDynamicPatches(HMODULE exeMod) {
         }
         if (!g_fnUIMgrAddScreen) {
             Logf("[SCAN] SKIP Native GameInvitePopup UI nao encontrado");
+        }
+    }
+
+    // 12. Optional non-destructive (read-only) Unlock All Toys hooks (ZERO hardcoded RVAs, never modifies save)
+    if (g_cfg.unlockAllToys) {
+        auto InstallTrampolineHook = [](uint8_t* target, size_t stealLen, void* detour) -> void* {
+            uint8_t* tramp = static_cast<uint8_t*>(
+                VirtualAlloc(nullptr, 32, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE));
+            if (!tramp) return nullptr;
+            memcpy(tramp, target, stealLen);
+            tramp[stealLen] = 0xE9;
+            int32_t backRel = static_cast<int32_t>((target + stealLen) - (tramp + stealLen + 5));
+            memcpy(tramp + stealLen + 1, &backRel, 4);
+            FlushInstructionCache(GetCurrentProcess(), tramp, stealLen + 5);
+
+            uint8_t patch[8] = { 0x90, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90 };
+            patch[0] = 0xE9;
+            int32_t jmpRel = static_cast<int32_t>(static_cast<uint8_t*>(detour) - (target + 5));
+            memcpy(patch + 1, &jmpRel, 4);
+            if (!WriteProtectedBytes(target, patch, stealLen)) {
+                VirtualFree(tramp, 0, MEM_RELEASE);
+                return nullptr;
+            }
+            return tramp;
+        };
+
+        // 12a. Hook InventoryItem::GetState via "GetItemState" Lua binding XREF
+        bool hookedInvGetState = false;
+        uint8_t* gisStr = FindNullTerminatedString(rdataSec, "GetItemState");
+        if (gisStr) {
+            uint32_t strAddr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(gisStr));
+            for (size_t i = 7; i + 5 <= textSec.size; ++i) {
+                if (textSec.start[i] != 0x68) continue;
+                uint32_t imm = 0;
+                memcpy(&imm, textSec.start + i + 1, 4);
+                if (imm != strAddr) continue;
+
+                uint8_t* site = textSec.start + i;
+                if (site[-7] == 0xB8 && site[-2] == 0x50 && site[-1] == 0x56) {
+                    uint32_t luaFnAddr = 0;
+                    memcpy(&luaFnAddr, site - 6, 4);
+                    uint8_t* luaFn = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(luaFnAddr));
+                    // Inside luaGetItemState: find `8B C8 E8 <rel32>` (mov ecx, eax; call InventoryItem::GetState)
+                    for (size_t j = 0x10; j + 7 <= 0x45; ++j) {
+                        if (luaFn[j] == 0x8B && luaFn[j + 1] == 0xC8 && luaFn[j + 2] == 0xE8) {
+                            int32_t rel = 0;
+                            memcpy(&rel, luaFn + j + 3, 4);
+                            uint8_t* fnGetState = luaFn + j + 2 + 5 + rel;
+                            // Verify clean 5-byte prologue: 83 EC 10 56 57 (sub esp,10h; push esi; push edi)
+                            if (fnGetState[0] == 0x83 && fnGetState[1] == 0xEC && fnGetState[2] == 0x10 &&
+                                fnGetState[3] == 0x56 && fnGetState[4] == 0x57) {
+                                void* tramp = InstallTrampolineHook(
+                                    fnGetState, 5, reinterpret_cast<void*>(&Hook_InvItemGetState));
+                                if (tramp) {
+                                    g_origInvItemGetState = reinterpret_cast<PFN_InvItemGetState>(tramp);
+                                    hookedInvGetState = true;
+                                    Logf("[PATCH] OK Hook_InvItemGetState (read-only) @ %p (tramp=%p)",
+                                         fnGetState, tramp);
+                                }
+                            }
+                            break;
+                        }
+                    }
+                    break;
+                }
+            }
+        }
+        if (!hookedInvGetState) {
+            Logf("[PATCH] WARN Hook_InvItemGetState nao encontrado via XREF");
+        }
+
+        // 12b. Hook Lock::GetState + resolve LockManager** via "Lock_IsLocked" Lua binding XREF
+        bool hookedLockGetState = false;
+        uint8_t* lilStr = FindNullTerminatedString(rdataSec, "Lock_IsLocked");
+        if (lilStr) {
+            uint32_t strAddr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lilStr));
+            for (size_t i = 7; i + 5 <= textSec.size; ++i) {
+                if (textSec.start[i] != 0x68) continue;
+                uint32_t imm = 0;
+                memcpy(&imm, textSec.start + i + 1, 4);
+                if (imm != strAddr) continue;
+
+                uint8_t* site = textSec.start + i;
+                if (site[-7] == 0xB8 && site[-2] == 0x50 && site[-1] == 0x56) {
+                    uint32_t luaFnAddr = 0;
+                    memcpy(&luaFnAddr, site - 6, 4);
+                    uint8_t* luaFn = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(luaFnAddr));
+                    // Extract LockManager** from `8B 0D <ptr>` and Lock::IsLocked from `57 8B C8 E8 <rel32>`
+                    uint8_t* fnLockIsLocked = nullptr;
+                    for (size_t j = 0x35; j + 8 <= 0x70; ++j) {
+                        if (!g_ppLockManager && luaFn[j] == 0x8B && luaFn[j + 1] == 0x0D) {
+                            uint32_t mgrPtr = 0;
+                            memcpy(&mgrPtr, luaFn + j + 2, 4);
+                            g_ppLockManager = reinterpret_cast<void**>(static_cast<uintptr_t>(mgrPtr));
+                        }
+                        if (!fnLockIsLocked && luaFn[j] == 0x57 && luaFn[j + 1] == 0x8B &&
+                            luaFn[j + 2] == 0xC8 && luaFn[j + 3] == 0xE8) {
+                            int32_t rel = 0;
+                            memcpy(&rel, luaFn + j + 4, 4);
+                            fnLockIsLocked = luaFn + j + 3 + 5 + rel;
+                        }
+                    }
+                    if (fnLockIsLocked) {
+                        // Inside Lock::IsLocked: find `6A 00 6A 00 50 E8 <rel32>` -> Lock::GetState
+                        for (size_t k = 0; k + 10 <= 0x24; ++k) {
+                            if (fnLockIsLocked[k] == 0x6A && fnLockIsLocked[k + 1] == 0x00 &&
+                                fnLockIsLocked[k + 2] == 0x6A && fnLockIsLocked[k + 3] == 0x00 &&
+                                fnLockIsLocked[k + 4] == 0x50 && fnLockIsLocked[k + 5] == 0xE8) {
+                                int32_t rel = 0;
+                                memcpy(&rel, fnLockIsLocked + k + 6, 4);
+                                uint8_t* fnLockGetState = fnLockIsLocked + k + 5 + 5 + rel;
+                                // Verify clean 6-byte SEH prologue: 64 A1 00 00 00 00 (mov eax, fs:[0])
+                                if (fnLockGetState[0] == 0x64 && fnLockGetState[1] == 0xA1 &&
+                                    fnLockGetState[2] == 0x00 && fnLockGetState[3] == 0x00 &&
+                                    fnLockGetState[4] == 0x00 && fnLockGetState[5] == 0x00) {
+                                    void* tramp = InstallTrampolineHook(
+                                        fnLockGetState, 6, reinterpret_cast<void*>(&Hook_LockGetState));
+                                    if (tramp) {
+                                        g_origLockGetState = reinterpret_cast<PFN_LockGetState>(tramp);
+                                        hookedLockGetState = true;
+                                        Logf("[PATCH] OK Hook_LockGetState (read-only) @ %p (tramp=%p, LockMgr**=%p)",
+                                             fnLockGetState, tramp, g_ppLockManager);
+                                    }
+                                }
+                                break;
+                            }
+                        }
+                    }
+                    break;
+                }
+            }
+        }
+        if (!hookedLockGetState) {
+            Logf("[PATCH] WARN Hook_LockGetState nao encontrado via XREF");
         }
     }
 }
