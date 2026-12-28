@@ -23,6 +23,22 @@ An unofficial open-source desktop launcher, custom backend server, and condition
 
 ---
 
+## Current Progress
+- I am working on getting online multiplayer up and running in the Play Sets. I have managed to get two players into the same session; however, the second player is not spawning in the correct location. I am currently fixing bugs and issues. I still need to address the synchronization of NPCs, players, cutscenes, missions, objectives, and so on.
+
+- Fixed Player 2's spawn location and camera in Play Sets, so both players now spawn next to each other with full controls and HUD. Real-time player movement, attacks, and NPCs are now synced between both players! Next up: syncing missions, objectives, cutscenes, and zone/planet transitions.
+
+- Right now, I’ve run into a tricky issue. While testing online multiplayer in the *Twilight of the Republic* play set, a second player can join the host's session and both are mostly synced; however, some objects appear for the first player but not the second, and certain NPCs are still having sync issues.
+My current roadmap for Play Set online multiplayer:
+  - [x] **Phase 1** - Proof of Concept (Quazal Net-Z in Play Sets)
+  - [~] **Phase 2** - Entity and Combat Synchronization (Host-Authoritative) *(currently finishing up)*
+  - [~] **Phase 3** - Mission and Progress Synchronization (`MissionManager`) *(currently working on this)*
+  - [ ] **Phase 4** - Cutscenes and Dialogue
+  - [ ] **Phase 5** - Planet / Sub-zone Transitions (`ZoneEvents`)
+  - [ ] **Phase 6** - Late-Join (Joining mid-campaign)
+
+---
+
 ## Quick Start (Players)
 
 1. Download **`Infinity Online Revival.exe`** from the [Releases](https://github.com/carlossimoes04/Infinity-Online-Revival/releases) page.
