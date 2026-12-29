@@ -88,6 +88,7 @@ pub async fn start_embedded_server(
         recent_events,
         natneg: running_natneg.handle.clone(),
         signaling: SignalingHub::new(),
+        snapshots: Arc::new(Mutex::new(std::collections::HashMap::new())),
     };
     state.push_event(format!(
         "Server active at http://{} (NATNeg UDP :{}, Relay UDP :{}-{})",

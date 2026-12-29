@@ -223,6 +223,8 @@ async function refreshDashboard() {
     document.getElementById("cfgAutoLogin").checked = d.config.auto_login;
     const uatEl = document.getElementById("cfgUnlockAllToys");
     if (uatEl) uatEl.checked = Boolean(d.config.unlock_all_toys);
+    const psEl = document.getElementById("cfgPlaysetMp");
+    if (psEl) psEl.checked = Boolean(d.config.playset_multiplayer);
     document.getElementById("cfgDebugConsole").checked = d.config.debug_console;
     toggleServerModeFields();
   }
@@ -1018,6 +1020,7 @@ document.addEventListener("DOMContentLoaded", () => {
         display_mode: document.getElementById("cfgDisplayMode")?.value || "borderless",
         auto_login: document.getElementById("cfgAutoLogin").checked,
         unlock_all_toys: document.getElementById("cfgUnlockAllToys")?.checked || false,
+        playset_multiplayer: document.getElementById("cfgPlaysetMp")?.checked || false,
         debug_console: document.getElementById("cfgDebugConsole").checked,
         active_username: dashboard?.active_session?.user?.username || "Player1",
       };

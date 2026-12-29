@@ -17,6 +17,17 @@ use std::sync::{Arc, Mutex};
 use tower_http::cors::{Any, CorsLayer};
 
 #[derive(Clone)]
+pub struct PlaySetSnapshot {
+    pub generation: u64,
+    pub playset_id: String,
+    pub zone_name: String,
+    pub layer: String,
+    pub content_encoding: String,
+    pub payload: Bytes,
+    pub updated_at_ms: i64,
+}
+
+#[derive(Clone)]
 pub struct AppState {
     pub db: Arc<Database>,
     pub public_base_url: Arc<String>,
@@ -25,6 +36,7 @@ pub struct AppState {
     pub recent_events: Arc<Mutex<Vec<String>>>,
     pub natneg: NatNegRelayHandle,
     pub signaling: SignalingHub,
+    pub snapshots: Arc<Mutex<HashMap<String, PlaySetSnapshot>>>,
 }
 
 impl AppState {
@@ -146,6 +158,12 @@ pub fn build_router(state: AppState) -> Router {
         .route("/api/v1/sessions", get(api_list_sessions).post(api_create_session))
         .route("/api/v1/sessions/code/:code", get(api_find_session_code))
         .route("/api/v1/sessions/:code/join", post(api_join_session_code))
+        .route(
+            "/api/v1/sessions/:code/snapshot",
+            get(api_get_session_snapshot)
+                .post(api_upload_session_snapshot)
+                .delete(api_delete_session_snapshot),
+        )
         .route("/api/v1/sessions/:id/lock", post(api_toggle_session_lock))
         .route("/api/v1/sessions/:id", delete(api_delete_session))
         .route("/api/v1/invites/send", post(api_send_invite))
@@ -938,6 +956,161 @@ async fn api_delete_session(
 ) -> Json<Value> {
     let _ = state.db.delete_session(&id);
     Json(json!({ "deleted": true }))
+}
+
+async fn api_upload_session_snapshot(
+    State(state): State<AppState>,
+    AxumPath(code): AxumPath<String>,
+    headers: HeaderMap,
+    Query(q): Query<HashMap<String, String>>,
+    body: Bytes,
+) -> Response {
+    const MAX_SNAPSHOT_BYTES: usize = 16 * 1024 * 1024;
+    if body.len() > MAX_SNAPSHOT_BYTES {
+        return (
+            StatusCode::PAYLOAD_TOO_LARGE,
+            Json(json!({ "error": "Snapshot exceeds 16 MiB limit." })),
+        )
+            .into_response();
+    }
+
+    let key = code.trim().to_ascii_uppercase();
+    if key.is_empty() {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(json!({ "error": "Session code is required." })),
+        )
+            .into_response();
+    }
+
+    let get_meta = |q_key: &str, h_key: &str, default_val: &str| -> String {
+        q.get(q_key)
+            .map(|s| s.trim().to_string())
+            .filter(|s| !s.is_empty())
+            .or_else(|| {
+                headers
+                    .get(h_key)
+                    .and_then(|v| v.to_str().ok())
+                    .map(|s| s.trim().to_string())
+                    .filter(|s| !s.is_empty())
+            })
+            .unwrap_or_else(|| default_val.to_string())
+    };
+
+    let playset_id = get_meta("playset", "x-snapshot-playset", "");
+    let zone_name = get_meta("zone", "x-snapshot-zone", "");
+    let layer = get_meta("layer", "x-snapshot-layer", "full");
+    let content_encoding = get_meta("encoding", "content-encoding", "identity");
+    let size = body.len();
+
+    let generation = {
+        let mut guard = state.snapshots.lock().unwrap();
+        let next_gen = guard
+            .get(&key)
+            .map(|prev| prev.generation.saturating_add(1))
+            .unwrap_or(1);
+        // Prevent unbounded memory growth if many transient rooms upload snapshots
+        if guard.len() >= 64 && !guard.contains_key(&key) {
+            if let Some(oldest_key) = guard
+                .iter()
+                .min_by_key(|(_, v)| v.updated_at_ms)
+                .map(|(k, _)| k.clone())
+            {
+                guard.remove(&oldest_key);
+            }
+        }
+        guard.insert(
+            key.clone(),
+            PlaySetSnapshot {
+                generation: next_gen,
+                playset_id: playset_id.clone(),
+                zone_name: zone_name.clone(),
+                layer: layer.clone(),
+                content_encoding,
+                payload: body,
+                updated_at_ms: chrono::Utc::now().timestamp_millis(),
+            },
+        );
+        next_gen
+    };
+
+    state.push_event(format!(
+        "SNAPSHOT -> Room {} gen={} layer={} zone='{}' ({} bytes)",
+        key, generation, layer, zone_name, size
+    ));
+
+    Json(json!({
+        "ok": true,
+        "code": key,
+        "generation": generation,
+        "playset": playset_id,
+        "zone": zone_name,
+        "layer": layer,
+        "size": size
+    }))
+    .into_response()
+}
+
+async fn api_get_session_snapshot(
+    State(state): State<AppState>,
+    AxumPath(code): AxumPath<String>,
+    Query(q): Query<HashMap<String, String>>,
+) -> Response {
+    let key = code.trim().to_ascii_uppercase();
+    let since_gen = q.get("since").and_then(|v| v.parse::<u64>().ok()).unwrap_or(0);
+
+    let snap = {
+        let guard = state.snapshots.lock().unwrap();
+        guard.get(&key).cloned()
+    };
+
+    let Some(snap) = snap else {
+        return (
+            StatusCode::NOT_FOUND,
+            Json(json!({ "error": "No snapshot available for this session." })),
+        )
+            .into_response();
+    };
+
+    if since_gen > 0 && snap.generation <= since_gen {
+        return StatusCode::NOT_MODIFIED.into_response();
+    }
+
+    let mut resp = Response::new(axum::body::Body::from(snap.payload.clone()));
+    *resp.status_mut() = StatusCode::OK;
+    let h = resp.headers_mut();
+    h.insert(
+        axum::http::header::CONTENT_TYPE,
+        HeaderValue::from_static("application/octet-stream"),
+    );
+    if let Ok(v) = HeaderValue::from_str(&snap.generation.to_string()) {
+        h.insert("x-snapshot-generation", v);
+    }
+    if let Ok(v) = HeaderValue::from_str(&snap.playset_id) {
+        h.insert("x-snapshot-playset", v);
+    }
+    if let Ok(v) = HeaderValue::from_str(&snap.zone_name) {
+        h.insert("x-snapshot-zone", v);
+    }
+    if let Ok(v) = HeaderValue::from_str(&snap.layer) {
+        h.insert("x-snapshot-layer", v);
+    }
+    if let Ok(v) = HeaderValue::from_str(&snap.content_encoding) {
+        h.insert("x-snapshot-encoding", v);
+    }
+    if let Ok(v) = HeaderValue::from_str(&snap.payload.len().to_string()) {
+        h.insert("x-snapshot-size", v);
+    }
+    resp
+}
+
+async fn api_delete_session_snapshot(
+    State(state): State<AppState>,
+    AxumPath(code): AxumPath<String>,
+) -> Json<Value> {
+    let key = code.trim().to_ascii_uppercase();
+    let removed = state.snapshots.lock().unwrap().remove(&key).is_some();
+    Json(json!({ "deleted": removed }))
 }
 
 async fn api_toggle_session_lock(

@@ -321,6 +321,8 @@ pub struct AppConfig {
     pub debug_console: bool,
     #[serde(default)]
     pub unlock_all_toys: bool,
+    #[serde(default)]
+    pub playset_multiplayer: bool,
     #[serde(default = "default_display_mode")]
     pub display_mode: String, // "borderless" | "windowed" | "fullscreen"
     pub active_username: String,
@@ -338,6 +340,7 @@ impl Default for AppConfig {
             auto_login: true,
             debug_console: false,
             unlock_all_toys: false,
+            playset_multiplayer: false,
             display_mode: default_display_mode(),
             active_username: "Player1".to_string(),
         }
@@ -933,6 +936,7 @@ async fn spawn_game_instance(
         .env("IOR_USE_HTTPS", "0")
         .env("IOR_AUTO_LOGIN", if cfg.auto_login { "1" } else { "0" })
         .env("IOR_UNLOCK_ALL_TOYS", if cfg.unlock_all_toys { "1" } else { "0" })
+        .env("IOR_PLAYSET_MP", if cfg.playset_multiplayer { "1" } else { "0" })
         .env("IOR_DEBUG_CONSOLE", if cfg.debug_console { "1" } else { "0" })
         .env("IOR_ENABLE_LOG", "1")
         .env("IOR_LOG_PATH", log_path.to_string_lossy().to_string())
@@ -986,7 +990,7 @@ async fn spawn_game_instance(
             let ticket_path = Path::new(&cfg.game_dir).join(&ticket_name);
             let expires_at = chrono::Utc::now().timestamp() + 25;
             let ticket_content = format!(
-                "[Ticket]\r\nExpiresAt={}\r\nLauncherPid={}\r\nHost=127.0.0.1\r\nPort={}\r\nNatNegHost={}\r\nNatNegPort={}\r\nUseHTTPS=0\r\nAutoLogin={}\r\nUnlockAllToys={}\r\nDebugConsole={}\r\nEnableLog=1\r\nLogPath={}\r\nUser={}\r\nToken={}\r\nInstanceId={}\r\nWindowed={}\r\nBorderless={}\r\nWinX={}\r\nWinY={}\r\nWinW={}\r\nWinH={}\r\nAppDataOverride={}\r\n",
+                "[Ticket]\r\nExpiresAt={}\r\nLauncherPid={}\r\nHost=127.0.0.1\r\nPort={}\r\nNatNegHost={}\r\nNatNegPort={}\r\nUseHTTPS=0\r\nAutoLogin={}\r\nUnlockAllToys={}\r\nPlaysetMultiplayer={}\r\nDebugConsole={}\r\nEnableLog=1\r\nLogPath={}\r\nUser={}\r\nToken={}\r\nInstanceId={}\r\nWindowed={}\r\nBorderless={}\r\nWinX={}\r\nWinY={}\r\nWinW={}\r\nWinH={}\r\nAppDataOverride={}\r\n",
                 expires_at,
                 std::process::id(),
                 port,
@@ -994,6 +998,7 @@ async fn spawn_game_instance(
                 natneg_port,
                 if cfg.auto_login { 1 } else { 0 },
                 if cfg.unlock_all_toys { 1 } else { 0 },
+                if cfg.playset_multiplayer { 1 } else { 0 },
                 if cfg.debug_console { 1 } else { 0 },
                 log_path.to_string_lossy(),
                 sess.user.username,
