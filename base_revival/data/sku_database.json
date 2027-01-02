@@ -1,0 +1,4844 @@
+{
+  "version": 1,
+  "source": "assets/presentation/virtualreaderpc_data.lua",
+  "counts": {
+    "avatar": 136,
+    "hex_disc": 122,
+    "round_disc": 58,
+    "playset": 4,
+    "toybox_game": 2
+  },
+  "total": 322,
+  "toys": [
+    {
+      "model_id": 1000001,
+      "game_sku": 1000001,
+      "category": "avatar",
+      "internal_name": "AV_MrIncredible",
+      "display_name": "Mr Incredible",
+      "icon": "HUD_PlayerIcons_MrIncredible",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000002,
+      "game_sku": 1000002,
+      "category": "avatar",
+      "internal_name": "MU_Sully",
+      "display_name": "Sully",
+      "icon": "HUD_PlayerIcons_Sully",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000003,
+      "game_sku": 1000003,
+      "category": "avatar",
+      "internal_name": "PIR_JackSparrow",
+      "display_name": "Jack Sparrow",
+      "icon": "HUD_PlayerIcons_JackSparrow",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000004,
+      "game_sku": 1000004,
+      "category": "avatar",
+      "internal_name": "LR_LoneRanger",
+      "display_name": "Lone Ranger",
+      "icon": "HUD_PlayerIcons_LoneRanger",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        30,
+        20
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000005,
+      "game_sku": 1000005,
+      "category": "avatar",
+      "internal_name": "LR_Tonto",
+      "display_name": "Tonto",
+      "icon": "HUD_PlayerIcons_Tonto",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000006,
+      "game_sku": 1000006,
+      "category": "avatar",
+      "internal_name": "AV_McQueen",
+      "display_name": "Mc Queen",
+      "icon": "HUD_PlayerIcons_Lightning",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000007,
+      "game_sku": 1000007,
+      "category": "avatar",
+      "internal_name": "AV_Holly",
+      "display_name": "Holly",
+      "icon": "HUD_PlayerIcons_Holly",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000008,
+      "game_sku": 1000008,
+      "category": "avatar",
+      "internal_name": "AV_Buzz",
+      "display_name": "Buzz",
+      "icon": "HUD_PlayerIcons_Buzz",
+      "franchise": "Disney",
+      "led_rgb": [
+        120,
+        230,
+        40
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000009,
+      "game_sku": 1000009,
+      "category": "avatar",
+      "internal_name": "AV_Jessie",
+      "display_name": "Jessie",
+      "icon": "HUD_PlayerIcons_Jessie",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000010,
+      "game_sku": 1000010,
+      "category": "avatar",
+      "internal_name": "MU_Mike",
+      "display_name": "Mike",
+      "icon": "HUD_PlayerIcons_Mike",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000011,
+      "game_sku": 1000011,
+      "category": "avatar",
+      "internal_name": "AV_ElastiGirl",
+      "display_name": "Elasti Girl",
+      "icon": "HUD_PlayerIcons_Helen",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000012,
+      "game_sku": 1000012,
+      "category": "avatar",
+      "internal_name": "PIR_Barbossa",
+      "display_name": "Barbossa",
+      "icon": "HUD_PlayerIcons_Barbossa",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000013,
+      "game_sku": 1000013,
+      "category": "avatar",
+      "internal_name": "PIR_DavyJones",
+      "display_name": "Davy Jones",
+      "icon": "HUD_PlayerIcons_DavyJones",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000014,
+      "game_sku": 1000014,
+      "category": "avatar",
+      "internal_name": "MU_Randall",
+      "display_name": "Randall",
+      "icon": "HUD_PlayerIcons_Randall",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000015,
+      "game_sku": 1000015,
+      "category": "avatar",
+      "internal_name": "AV_Syndrome",
+      "display_name": "Syndrome",
+      "icon": "HUD_PlayerIcons_Syndrome",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000016,
+      "game_sku": 1000016,
+      "category": "avatar",
+      "internal_name": "AV_Woody",
+      "display_name": "Woody",
+      "icon": "HUD_PlayerIcons_Woody",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000017,
+      "game_sku": 1000017,
+      "category": "avatar",
+      "internal_name": "AV_Mater",
+      "display_name": "Mater",
+      "icon": "HUD_PlayerIcons_Mater",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000018,
+      "game_sku": 1000018,
+      "category": "avatar",
+      "internal_name": "AV_Dash",
+      "display_name": "Dash",
+      "icon": "HUD_PlayerIcons_Dash",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000019,
+      "game_sku": 1000019,
+      "category": "avatar",
+      "internal_name": "AV_Violet",
+      "display_name": "Violet",
+      "icon": "HUD_PlayerIcons_Violet",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000020,
+      "game_sku": 1000020,
+      "category": "avatar",
+      "internal_name": "AV_Cars_Francesco",
+      "display_name": "Cars Francesco",
+      "icon": "HUD_PlayerIcons_Francesco",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000021,
+      "game_sku": 1000021,
+      "category": "avatar",
+      "internal_name": "TB_MickeyMouse",
+      "display_name": "Mickey Mouse",
+      "icon": "HUD_PlayerIcons_SorcererMickey",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        50,
+        50
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000022,
+      "game_sku": 1000022,
+      "category": "avatar",
+      "internal_name": "NBC_JackSkellington",
+      "display_name": "Jack Skellington",
+      "icon": "HUD_PlayerIcons_Jack",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000023,
+      "game_sku": 1000023,
+      "category": "avatar",
+      "internal_name": "TAN_Rapunzel",
+      "display_name": "Rapunzel",
+      "icon": "HUD_PlayerIcons_Rapunzel",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000024,
+      "game_sku": 1000024,
+      "category": "avatar",
+      "internal_name": "FRO_Anna",
+      "display_name": "Anna",
+      "icon": "HUD_PlayerIcons_Anna",
+      "franchise": "Disney",
+      "led_rgb": [
+        210,
+        60,
+        180
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000025,
+      "game_sku": 1000025,
+      "category": "avatar",
+      "internal_name": "FRO_Elsa",
+      "display_name": "Elsa",
+      "icon": "HUD_PlayerIcons_Elsa",
+      "franchise": "Disney",
+      "led_rgb": [
+        120,
+        220,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000026,
+      "game_sku": 1000026,
+      "category": "avatar",
+      "internal_name": "PNF_Phineas",
+      "display_name": "Phineas",
+      "icon": "HUD_PlayerIcons_Phineas",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000027,
+      "game_sku": 1000027,
+      "category": "avatar",
+      "internal_name": "PNF_Perry",
+      "display_name": "Perry",
+      "icon": "HUD_PlayerIcons_AgentP",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000028,
+      "game_sku": 1000028,
+      "category": "avatar",
+      "internal_name": "WR_Ralph",
+      "display_name": "Ralph",
+      "icon": "HUD_PlayerIcons_Ralph",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000029,
+      "game_sku": 1000029,
+      "category": "avatar",
+      "internal_name": "WR_Vanellope",
+      "display_name": "Vanellope",
+      "icon": "HUD_PlayerIcons_Vanellope",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000030,
+      "game_sku": 1000030,
+      "category": "avatar",
+      "internal_name": "AV_MrIncredibleInfinite",
+      "display_name": "Mr Incredible Infinite",
+      "icon": "HUD_PlayerIcons_Infinite_MrIncredible",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000031,
+      "game_sku": 1000031,
+      "category": "avatar",
+      "internal_name": "PIR_JackSparrowInfinite",
+      "display_name": "Jack Sparrow Infinite",
+      "icon": "HUD_PlayerIcons_Infinite_JackSparrow",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000032,
+      "game_sku": 1000032,
+      "category": "avatar",
+      "internal_name": "MU_SullyInfinite",
+      "display_name": "Sully Infinite",
+      "icon": "HUD_PlayerIcons_Infinite_Sully",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000033,
+      "game_sku": 1000033,
+      "category": "avatar",
+      "internal_name": "AV_McQueenInfinite",
+      "display_name": "Mc Queen Infinite",
+      "icon": "HUD_PlayerIcons_Infinite_Lightning",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000034,
+      "game_sku": 1000034,
+      "category": "avatar",
+      "internal_name": "LR_LoneRangerInfinite",
+      "display_name": "Lone Ranger Infinite",
+      "icon": "HUD_PlayerIcons_Infinite_LoneRanger",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        30,
+        20
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000035,
+      "game_sku": 1000035,
+      "category": "avatar",
+      "internal_name": "AV_BuzzInfinite",
+      "display_name": "Buzz Infinite",
+      "icon": "HUD_PlayerIcons_Infinite_Buzz",
+      "franchise": "Disney",
+      "led_rgb": [
+        120,
+        230,
+        40
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000036,
+      "game_sku": 1000036,
+      "category": "avatar",
+      "internal_name": "PNF_PerryInfinite",
+      "display_name": "Perry Infinite",
+      "icon": "HUD_PlayerIcons_Infinite_AgentP",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000037,
+      "game_sku": 1000037,
+      "category": "avatar",
+      "internal_name": "TB_MickeyMouseInfinite",
+      "display_name": "Mickey Mouse Infinite",
+      "icon": "HUD_PlayerIcons_Infinite_SorcererMickey",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        50,
+        50
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000038,
+      "game_sku": 1000038,
+      "category": "avatar",
+      "internal_name": "AV_Buzz_Glow",
+      "display_name": "Buzz Glow",
+      "icon": "HUD_PlayerIcons_Glow_Buzz",
+      "franchise": "Disney",
+      "led_rgb": [
+        120,
+        230,
+        40
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000100,
+      "game_sku": 1000100,
+      "category": "avatar",
+      "internal_name": "AVG_CaptainAmerica",
+      "display_name": "Captain America",
+      "icon": "HUD_PlayerIcons_CaptainAmerica",
+      "franchise": "Marvel",
+      "led_rgb": [
+        20,
+        100,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000101,
+      "game_sku": 1000101,
+      "category": "avatar",
+      "internal_name": "AVG_Hulk",
+      "display_name": "Hulk",
+      "icon": "HUD_PlayerIcons_Hulk",
+      "franchise": "Marvel",
+      "led_rgb": [
+        30,
+        220,
+        40
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000102,
+      "game_sku": 1000102,
+      "category": "avatar",
+      "internal_name": "AVG_IronMan",
+      "display_name": "Iron Man",
+      "icon": "HUD_PlayerIcons_IronMan",
+      "franchise": "Marvel",
+      "led_rgb": [
+        255,
+        60,
+        20
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000103,
+      "game_sku": 1000103,
+      "category": "avatar",
+      "internal_name": "AVG_Thor",
+      "display_name": "Thor",
+      "icon": "HUD_PlayerIcons_Thor",
+      "franchise": "Marvel",
+      "led_rgb": [
+        100,
+        190,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000104,
+      "game_sku": 1000104,
+      "category": "avatar",
+      "internal_name": "GOG_Groot",
+      "display_name": "Groot",
+      "icon": "HUD_PlayerIcons_Groot",
+      "franchise": "Marvel",
+      "led_rgb": [
+        220,
+        35,
+        35
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000105,
+      "game_sku": 1000105,
+      "category": "avatar",
+      "internal_name": "GOG_RocketRaccoon",
+      "display_name": "Rocket Raccoon",
+      "icon": "HUD_PlayerIcons_RocketRacoon",
+      "franchise": "Marvel",
+      "led_rgb": [
+        220,
+        35,
+        35
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000106,
+      "game_sku": 1000106,
+      "category": "avatar",
+      "internal_name": "GOG_StarLord",
+      "display_name": "Star Lord",
+      "icon": "HUD_PlayerIcons_StarLord",
+      "franchise": "Marvel",
+      "led_rgb": [
+        220,
+        35,
+        35
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000107,
+      "game_sku": 1000107,
+      "category": "avatar",
+      "internal_name": "SPD_Spiderman",
+      "display_name": "Spiderman",
+      "icon": "HUD_PlayerIcons_Spiderman",
+      "franchise": "Marvel",
+      "led_rgb": [
+        230,
+        25,
+        40
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000108,
+      "game_sku": 1000108,
+      "category": "avatar",
+      "internal_name": "SPD_NickFury",
+      "display_name": "Nick Fury",
+      "icon": "HUD_PlayerIcons_NickFury",
+      "franchise": "Marvel",
+      "led_rgb": [
+        220,
+        35,
+        35
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000109,
+      "game_sku": 1000109,
+      "category": "avatar",
+      "internal_name": "AVG_BlackWidow",
+      "display_name": "Black Widow",
+      "icon": "HUD_PlayerIcons_BlackWidow",
+      "franchise": "Marvel",
+      "led_rgb": [
+        220,
+        35,
+        35
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000110,
+      "game_sku": 1000110,
+      "category": "avatar",
+      "internal_name": "AVG_Hawkeye",
+      "display_name": "Hawkeye",
+      "icon": "HUD_PlayerIcons_Hawkeye",
+      "franchise": "Marvel",
+      "led_rgb": [
+        220,
+        35,
+        35
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000111,
+      "game_sku": 1000111,
+      "category": "avatar",
+      "internal_name": "GOG_Drax",
+      "display_name": "Drax",
+      "icon": "HUD_PlayerIcons_Drax",
+      "franchise": "Marvel",
+      "led_rgb": [
+        220,
+        35,
+        35
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000112,
+      "game_sku": 1000112,
+      "category": "avatar",
+      "internal_name": "GOG_Gamora",
+      "display_name": "Gamora",
+      "icon": "HUD_PlayerIcons_Gamora",
+      "franchise": "Marvel",
+      "led_rgb": [
+        220,
+        35,
+        35
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000113,
+      "game_sku": 1000113,
+      "category": "avatar",
+      "internal_name": "SPD_IronFist",
+      "display_name": "Iron Fist",
+      "icon": "HUD_PlayerIcons_IronFist",
+      "franchise": "Marvel",
+      "led_rgb": [
+        220,
+        35,
+        35
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000114,
+      "game_sku": 1000114,
+      "category": "avatar",
+      "internal_name": "SPD_Nova",
+      "display_name": "Nova",
+      "icon": "HUD_PlayerIcons_Nova",
+      "franchise": "Marvel",
+      "led_rgb": [
+        220,
+        35,
+        35
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000115,
+      "game_sku": 1000115,
+      "category": "avatar",
+      "internal_name": "SPD_Venom",
+      "display_name": "Venom",
+      "icon": "HUD_PlayerIcons_Venom",
+      "franchise": "Marvel",
+      "led_rgb": [
+        220,
+        35,
+        35
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000116,
+      "game_sku": 1000116,
+      "category": "avatar",
+      "internal_name": "TB_DonaldDuck",
+      "display_name": "Donald Duck",
+      "icon": "HUD_PlayerIcons_DonaldDuck",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000117,
+      "game_sku": 1000117,
+      "category": "avatar",
+      "internal_name": "AL_Aladdin",
+      "display_name": "Aladdin",
+      "icon": "HUD_PlayerIcons_Aladdin",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000118,
+      "game_sku": 1000118,
+      "category": "avatar",
+      "internal_name": "LAS_Stitch",
+      "display_name": "Stitch",
+      "icon": "HUD_PlayerIcons_Stitch",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000119,
+      "game_sku": 1000119,
+      "category": "avatar",
+      "internal_name": "BRV_Merida",
+      "display_name": "Merida",
+      "icon": "HUD_PlayerIcons_Merida",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000120,
+      "game_sku": 1000120,
+      "category": "avatar",
+      "internal_name": "TB_Tinkerbell",
+      "display_name": "Tinkerbell",
+      "icon": "HUD_PlayerIcons_Tinkerbell",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000121,
+      "game_sku": 1000121,
+      "category": "avatar",
+      "internal_name": "MAL_Maleficent",
+      "display_name": "Maleficent",
+      "icon": "HUD_PlayerIcons_Maleficent",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000122,
+      "game_sku": 1000122,
+      "category": "avatar",
+      "internal_name": "BHS_Hiro",
+      "display_name": "Hiro",
+      "icon": "HUD_PlayerIcons_Hiro",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000123,
+      "game_sku": 1000123,
+      "category": "avatar",
+      "internal_name": "BHS_Baymax",
+      "display_name": "Baymax",
+      "icon": "HUD_PlayerIcons_Baymax",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000124,
+      "game_sku": 1000124,
+      "category": "avatar",
+      "internal_name": "AVG_Loki",
+      "display_name": "Loki",
+      "icon": "HUD_PlayerIcons_Loki",
+      "franchise": "Marvel",
+      "led_rgb": [
+        220,
+        35,
+        35
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000125,
+      "game_sku": 1000125,
+      "category": "avatar",
+      "internal_name": "GOG_Ronan",
+      "display_name": "Ronan",
+      "icon": "HUD_PlayerIcons_Ronan",
+      "franchise": "Marvel",
+      "led_rgb": [
+        220,
+        35,
+        35
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000126,
+      "game_sku": 1000126,
+      "category": "avatar",
+      "internal_name": "SPD_GreenGoblin",
+      "display_name": "Green Goblin",
+      "icon": "HUD_PlayerIcons_GreenGoblin",
+      "franchise": "Marvel",
+      "led_rgb": [
+        220,
+        35,
+        35
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000127,
+      "game_sku": 1000127,
+      "category": "avatar",
+      "internal_name": "AVG_Falcon",
+      "display_name": "Falcon",
+      "icon": "HUD_PlayerIcons_Falcon",
+      "franchise": "Marvel",
+      "led_rgb": [
+        220,
+        35,
+        35
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000128,
+      "game_sku": 1000128,
+      "category": "avatar",
+      "internal_name": "GOG_Yondu",
+      "display_name": "Yondu",
+      "icon": "HUD_PlayerIcons_Yondu",
+      "franchise": "Marvel",
+      "led_rgb": [
+        220,
+        35,
+        35
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000129,
+      "game_sku": 1000129,
+      "category": "avatar",
+      "internal_name": "AL_Jasmine",
+      "display_name": "Jasmine",
+      "icon": "HUD_PlayerIcons_Jasmine",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000134,
+      "game_sku": 1000134,
+      "category": "avatar",
+      "internal_name": "SPD_Spiderman_Black",
+      "display_name": "Spiderman Black",
+      "icon": "HUD_PlayerIcons_Spiderman_Alt_Outfit",
+      "franchise": "Marvel",
+      "led_rgb": [
+        230,
+        25,
+        40
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000150,
+      "game_sku": 1000150,
+      "category": "avatar",
+      "internal_name": "TRN_Sam",
+      "display_name": "Sam",
+      "icon": "HUD_PlayerIcons_Sam",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000151,
+      "game_sku": 1000151,
+      "category": "avatar",
+      "internal_name": "TRN_Quorra",
+      "display_name": "Quorra",
+      "icon": "HUD_PlayerIcons_Quorra",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000152,
+      "game_sku": 1000152,
+      "category": "avatar",
+      "internal_name": "TRN_Clu",
+      "display_name": "Clu",
+      "icon": "HUD_PlayerIcons_Clu",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000200,
+      "game_sku": 1000200,
+      "category": "avatar",
+      "internal_name": "TCW_Anakin",
+      "display_name": "Anakin",
+      "icon": "HUD_PlayerIcons_Anakin",
+      "franchise": "StarWars",
+      "led_rgb": [
+        30,
+        144,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000201,
+      "game_sku": 1000201,
+      "category": "avatar",
+      "internal_name": "TCW_ObiWan",
+      "display_name": "Obi Wan",
+      "icon": "HUD_PlayerIcons_ObiWan",
+      "franchise": "StarWars",
+      "led_rgb": [
+        30,
+        144,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000202,
+      "game_sku": 1000202,
+      "category": "avatar",
+      "internal_name": "TCW_Yoda",
+      "display_name": "Yoda",
+      "icon": "HUD_PlayerIcons_Yoda",
+      "franchise": "StarWars",
+      "led_rgb": [
+        30,
+        220,
+        60
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000203,
+      "game_sku": 1000203,
+      "category": "avatar",
+      "internal_name": "TCW_Ahsoka",
+      "display_name": "Ahsoka",
+      "icon": "HUD_PlayerIcons_Ahsoka",
+      "franchise": "StarWars",
+      "led_rgb": [
+        220,
+        240,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000204,
+      "game_sku": 1000204,
+      "category": "avatar",
+      "internal_name": "TCW_DarthMaul",
+      "display_name": "Darth Maul",
+      "icon": "HUD_PlayerIcons_DarthMaul",
+      "franchise": "StarWars",
+      "led_rgb": [
+        255,
+        20,
+        20
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000206,
+      "game_sku": 1000206,
+      "category": "avatar",
+      "internal_name": "EMP_Luke",
+      "display_name": "Luke",
+      "icon": "HUD_PlayerIcons_Luke",
+      "franchise": "StarWars",
+      "led_rgb": [
+        30,
+        220,
+        60
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000207,
+      "game_sku": 1000207,
+      "category": "avatar",
+      "internal_name": "EMP_HanSolo",
+      "display_name": "Han Solo",
+      "icon": "HUD_PlayerIcons_HanSolo",
+      "franchise": "StarWars",
+      "led_rgb": [
+        30,
+        144,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000208,
+      "game_sku": 1000208,
+      "category": "avatar",
+      "internal_name": "EMP_Leia",
+      "display_name": "Leia",
+      "icon": "HUD_PlayerIcons_Leia",
+      "franchise": "StarWars",
+      "led_rgb": [
+        30,
+        144,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000209,
+      "game_sku": 1000209,
+      "category": "avatar",
+      "internal_name": "EMP_Chewbacca",
+      "display_name": "Chewbacca",
+      "icon": "HUD_PlayerIcons_Chewbacca",
+      "franchise": "StarWars",
+      "led_rgb": [
+        30,
+        144,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000210,
+      "game_sku": 1000210,
+      "category": "avatar",
+      "internal_name": "EMP_DarthVader",
+      "display_name": "Darth Vader",
+      "icon": "HUD_PlayerIcons_DarthVader",
+      "franchise": "StarWars",
+      "led_rgb": [
+        255,
+        20,
+        20
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000211,
+      "game_sku": 1000211,
+      "category": "avatar",
+      "internal_name": "EMP_BobaFett",
+      "display_name": "Boba Fett",
+      "icon": "HUD_PlayerIcons_BobaFett",
+      "franchise": "StarWars",
+      "led_rgb": [
+        40,
+        180,
+        80
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000212,
+      "game_sku": 1000212,
+      "category": "avatar",
+      "internal_name": "REB_Ezra",
+      "display_name": "Ezra",
+      "icon": "HUD_PlayerIcons_Ezra",
+      "franchise": "StarWars",
+      "led_rgb": [
+        30,
+        144,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000213,
+      "game_sku": 1000213,
+      "category": "avatar",
+      "internal_name": "REB_Kanan",
+      "display_name": "Kanan",
+      "icon": "HUD_PlayerIcons_Kanan",
+      "franchise": "StarWars",
+      "led_rgb": [
+        30,
+        144,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000214,
+      "game_sku": 1000214,
+      "category": "avatar",
+      "internal_name": "REB_Sabine",
+      "display_name": "Sabine",
+      "icon": "HUD_PlayerIcons_Sabine",
+      "franchise": "StarWars",
+      "led_rgb": [
+        30,
+        144,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000215,
+      "game_sku": 1000215,
+      "category": "avatar",
+      "internal_name": "REB_Zeb",
+      "display_name": "Zeb",
+      "icon": "HUD_PlayerIcons_Zeb",
+      "franchise": "StarWars",
+      "led_rgb": [
+        30,
+        144,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000216,
+      "game_sku": 1000216,
+      "category": "avatar",
+      "internal_name": "OUT_Joy",
+      "display_name": "Joy",
+      "icon": "HUD_PlayerIcons_Joy",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        230,
+        40
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000217,
+      "game_sku": 1000217,
+      "category": "avatar",
+      "internal_name": "OUT_Anger",
+      "display_name": "Anger",
+      "icon": "HUD_PlayerIcons_Anger",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        30,
+        20
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000218,
+      "game_sku": 1000218,
+      "category": "avatar",
+      "internal_name": "OUT_Fear",
+      "display_name": "Fear",
+      "icon": "HUD_PlayerIcons_Fear",
+      "franchise": "Disney",
+      "led_rgb": [
+        170,
+        60,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000219,
+      "game_sku": 1000219,
+      "category": "avatar",
+      "internal_name": "OUT_Sadness",
+      "display_name": "Sadness",
+      "icon": "HUD_PlayerIcons_Sadness",
+      "franchise": "Disney",
+      "led_rgb": [
+        40,
+        110,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000220,
+      "game_sku": 1000220,
+      "category": "avatar",
+      "internal_name": "OUT_Disgust",
+      "display_name": "Disgust",
+      "icon": "HUD_PlayerIcons_Disgust",
+      "franchise": "Disney",
+      "led_rgb": [
+        60,
+        220,
+        80
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000221,
+      "game_sku": 1000221,
+      "category": "avatar",
+      "internal_name": "TBX_ClassicMickey",
+      "display_name": "Classic Mickey",
+      "icon": "HUD_PlayerIcons_ClassicMickey",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        50,
+        50
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000222,
+      "game_sku": 1000222,
+      "category": "avatar",
+      "internal_name": "TBX_Minnie",
+      "display_name": "Minnie",
+      "icon": "HUD_PlayerIcons_Minnie",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000223,
+      "game_sku": 1000223,
+      "category": "avatar",
+      "internal_name": "TBX_Mulan",
+      "display_name": "Mulan",
+      "icon": "HUD_PlayerIcons_Mulan",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000224,
+      "game_sku": 1000224,
+      "category": "avatar",
+      "internal_name": "FRO_Olaf",
+      "display_name": "Olaf",
+      "icon": "HUD_PlayerIcons_Olaf",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000225,
+      "game_sku": 1000225,
+      "category": "avatar",
+      "internal_name": "AVG_Vision",
+      "display_name": "Vision",
+      "icon": "HUD_PlayerIcons_Vision",
+      "franchise": "Marvel",
+      "led_rgb": [
+        220,
+        35,
+        35
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000226,
+      "game_sku": 1000226,
+      "category": "avatar",
+      "internal_name": "AVG_Ultron",
+      "display_name": "Ultron",
+      "icon": "HUD_PlayerIcons_Ultron",
+      "franchise": "Marvel",
+      "led_rgb": [
+        220,
+        35,
+        35
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000227,
+      "game_sku": 1000227,
+      "category": "avatar",
+      "internal_name": "AVG_AntMan",
+      "display_name": "Ant Man",
+      "icon": "HUD_PlayerIcons_AntMan",
+      "franchise": "Marvel",
+      "led_rgb": [
+        220,
+        35,
+        35
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000229,
+      "game_sku": 1000229,
+      "category": "avatar",
+      "internal_name": "AVG_CaptainAmerica_CW",
+      "display_name": "Captain America CW",
+      "icon": "HUD_PlayerIcons_CaptainAmerica3",
+      "franchise": "Marvel",
+      "led_rgb": [
+        20,
+        100,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000230,
+      "game_sku": 1000230,
+      "category": "avatar",
+      "internal_name": "PSX_Emmitt",
+      "display_name": "Emmitt",
+      "icon": "psx_HUD_PlayerIcons_Emmitt",
+      "franchise": "StarWars",
+      "led_rgb": [
+        30,
+        144,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000231,
+      "game_sku": 1000231,
+      "category": "avatar",
+      "internal_name": "PSX_Grimm",
+      "display_name": "Grimm",
+      "icon": "psx_HUD_PlayerIcons_Grimm",
+      "franchise": "StarWars",
+      "led_rgb": [
+        30,
+        144,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000232,
+      "game_sku": 1000232,
+      "category": "avatar",
+      "internal_name": "PSX_James",
+      "display_name": "James",
+      "icon": "psx_HUD_PlayerIcons_James",
+      "franchise": "StarWars",
+      "led_rgb": [
+        30,
+        144,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000233,
+      "game_sku": 1000233,
+      "category": "avatar",
+      "internal_name": "PSX_Lola",
+      "display_name": "Lola",
+      "icon": "psx_HUD_PlayerIcons_Lola",
+      "franchise": "StarWars",
+      "led_rgb": [
+        30,
+        144,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000235,
+      "game_sku": 1000235,
+      "category": "avatar",
+      "internal_name": "DNO_Spot",
+      "display_name": "Spot",
+      "icon": "HUD_PlayerIcons_Spot",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000236,
+      "game_sku": 1000236,
+      "category": "avatar",
+      "internal_name": "TBX_NickWilde",
+      "display_name": "Nick Wilde",
+      "icon": "HUD_PlayerIcons_NickWilde",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000237,
+      "game_sku": 1000237,
+      "category": "avatar",
+      "internal_name": "TBX_JudyHopps",
+      "display_name": "Judy Hopps",
+      "icon": "HUD_PlayerIcons_JudyHopps",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000238,
+      "game_sku": 1000238,
+      "category": "avatar",
+      "internal_name": "AVG_HulkBuster",
+      "display_name": "Hulk Buster",
+      "icon": "HUD_PlayerIcons_HulkBuster",
+      "franchise": "Marvel",
+      "led_rgb": [
+        30,
+        220,
+        40
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000239,
+      "game_sku": 1000239,
+      "category": "avatar",
+      "internal_name": "LFX_Anakin",
+      "display_name": "Anakin (Light FX)",
+      "icon": "HUD_PlayerIcons_Light_FX_Anakin",
+      "franchise": "Starwars",
+      "led_rgb": [
+        30,
+        144,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000240,
+      "game_sku": 1000240,
+      "category": "avatar",
+      "internal_name": "LFX_ObiWan",
+      "display_name": "Obi Wan (Light FX)",
+      "icon": "HUD_PlayerIcons_Light_FX_ObiWan",
+      "franchise": "Starwars",
+      "led_rgb": [
+        30,
+        144,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000241,
+      "game_sku": 1000241,
+      "category": "avatar",
+      "internal_name": "LFX_Yoda",
+      "display_name": "Yoda (Light FX)",
+      "icon": "HUD_PlayerIcons_Light_FX_Yoda",
+      "franchise": "Starwars",
+      "led_rgb": [
+        30,
+        220,
+        60
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000242,
+      "game_sku": 1000242,
+      "category": "avatar",
+      "internal_name": "LFX_Luke",
+      "display_name": "Luke (Light FX)",
+      "icon": "HUD_PlayerIcons_Light_FX_Luke",
+      "franchise": "Starwars",
+      "led_rgb": [
+        30,
+        220,
+        60
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000243,
+      "game_sku": 1000243,
+      "category": "avatar",
+      "internal_name": "LFX_DarthVader",
+      "display_name": "Darth Vader (Light FX)",
+      "icon": "HUD_PlayerIcons_Light_FX_DarthVader",
+      "franchise": "Starwars",
+      "led_rgb": [
+        255,
+        20,
+        20
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000244,
+      "game_sku": 1000244,
+      "category": "avatar",
+      "internal_name": "LFX_Kanan",
+      "display_name": "Kanan (Light FX)",
+      "icon": "HUD_PlayerIcons_Light_FX_Kanan",
+      "franchise": "Starwars",
+      "led_rgb": [
+        30,
+        144,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000245,
+      "game_sku": 1000245,
+      "category": "avatar",
+      "internal_name": "LFX_KyloRen",
+      "display_name": "Kylo Ren (Light FX)",
+      "icon": "HUD_PlayerIcons_Light_FX_KyloRen",
+      "franchise": "Starwars",
+      "led_rgb": [
+        255,
+        25,
+        25
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000246,
+      "game_sku": 1000246,
+      "category": "avatar",
+      "internal_name": "AVG_BlackPanther",
+      "display_name": "Black Panther",
+      "icon": "HUD_PlayerIcons_BlackPanther",
+      "franchise": "Marvel",
+      "led_rgb": [
+        220,
+        35,
+        35
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000300,
+      "game_sku": 1000300,
+      "category": "avatar",
+      "internal_name": "DOR_Nemo",
+      "display_name": "Nemo",
+      "icon": "HUD_PlayerIcons_Nemo",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000301,
+      "game_sku": 1000301,
+      "category": "avatar",
+      "internal_name": "DOR_Dory",
+      "display_name": "Dory",
+      "icon": "HUD_PlayerIcons_Dory",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000302,
+      "game_sku": 1000302,
+      "category": "avatar",
+      "internal_name": "TBX_Baloo",
+      "display_name": "Baloo",
+      "icon": "HUD_PlayerIcons_Baloo",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000303,
+      "game_sku": 1000303,
+      "category": "avatar",
+      "internal_name": "ALI_Alice",
+      "display_name": "Alice",
+      "icon": "HUD_PlayerIcons_Alice",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000304,
+      "game_sku": 1000304,
+      "category": "avatar",
+      "internal_name": "ALI_MadHatter",
+      "display_name": "Mad Hatter",
+      "icon": "HUD_PlayerIcons_MadHatter",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000305,
+      "game_sku": 1000305,
+      "category": "avatar",
+      "internal_name": "ALI_Time",
+      "display_name": "Time",
+      "icon": "HUD_PlayerIcons_Time",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000306,
+      "game_sku": 1000306,
+      "category": "avatar",
+      "internal_name": "TBX_PeterPan",
+      "display_name": "Peter Pan",
+      "icon": "HUD_PlayerIcons_PeterPan",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000307,
+      "game_sku": 1000307,
+      "category": "avatar",
+      "internal_name": "AV_McQueen_Premium",
+      "display_name": "Mc Queen Premium",
+      "icon": "HUD_PlayerIcons_McQueen_Premium",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000308,
+      "game_sku": 1000308,
+      "category": "avatar",
+      "internal_name": "TCW_Yoda_Premium",
+      "display_name": "Yoda Premium",
+      "icon": "HUD_PlayerIcons_Yoda_Premium",
+      "franchise": "StarWars",
+      "led_rgb": [
+        30,
+        220,
+        60
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000309,
+      "game_sku": 1000309,
+      "category": "avatar",
+      "internal_name": "AVG_Hulk_Premium",
+      "display_name": "Hulk Premium",
+      "icon": "HUD_PlayerIcons_Hulk_Premium",
+      "franchise": "Marvel",
+      "led_rgb": [
+        30,
+        220,
+        40
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000310,
+      "game_sku": 1000310,
+      "category": "avatar",
+      "internal_name": "AVG_HulkBuster_Premium",
+      "display_name": "Hulk Buster Premium",
+      "icon": "HUD_PlayerIcons_HulkBuster_Premium",
+      "franchise": "Marvel",
+      "led_rgb": [
+        30,
+        220,
+        40
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000311,
+      "game_sku": 1000311,
+      "category": "avatar",
+      "internal_name": "FRO_Elsa_Premium",
+      "display_name": "Elsa Premium",
+      "icon": "HUD_PlayerIcons_Elsa_Premium",
+      "franchise": "Disney",
+      "led_rgb": [
+        120,
+        220,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000312,
+      "game_sku": 1000312,
+      "category": "avatar",
+      "internal_name": "EMP_DarthVader_Premium",
+      "display_name": "Darth Vader Premium",
+      "icon": "HUD_PlayerIcons_DarthVader_Premium",
+      "franchise": "StarWars",
+      "led_rgb": [
+        255,
+        20,
+        20
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000313,
+      "game_sku": 1000313,
+      "category": "avatar",
+      "internal_name": "NBC_JackSkellington_Premium",
+      "display_name": "Jack Skellington Premium",
+      "icon": "HUD_PlayerIcons_JackSkellington_Premium",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000314,
+      "game_sku": 1000314,
+      "category": "avatar",
+      "internal_name": "AV_Buzz_Premium",
+      "display_name": "Buzz Premium",
+      "icon": "HUD_PlayerIcons_Buzz_Premium",
+      "franchise": "Disney",
+      "led_rgb": [
+        120,
+        230,
+        40
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000315,
+      "game_sku": 1000315,
+      "category": "avatar",
+      "internal_name": "AVG_DrStrange",
+      "display_name": "Dr Strange",
+      "icon": "HUD_PlayerIcons_DrStrange",
+      "franchise": "Marvel",
+      "led_rgb": [
+        220,
+        35,
+        35
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000316,
+      "game_sku": 1000316,
+      "category": "avatar",
+      "internal_name": "SPD_SpiderGwen",
+      "display_name": "Spider Gwen",
+      "icon": "HUD_PlayerIcons_SpiderGwen",
+      "franchise": "Marvel",
+      "led_rgb": [
+        220,
+        35,
+        35
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000317,
+      "game_sku": 1000317,
+      "category": "avatar",
+      "internal_name": "AV_Zurg",
+      "display_name": "Zurg",
+      "icon": "HUD_PlayerIcons_Zurg",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000321,
+      "game_sku": 1000321,
+      "category": "avatar",
+      "internal_name": "MOA_Maui",
+      "display_name": "Maui",
+      "icon": "HUD_PlayerIcons_Maui",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 1000338,
+      "game_sku": 1000338,
+      "category": "avatar",
+      "internal_name": "MAR_CaptainMarvel",
+      "display_name": "Captain Marvel",
+      "icon": "HUD_PlayerIcons_CaptainMarvel",
+      "franchise": "Marvel",
+      "led_rgb": [
+        220,
+        35,
+        35
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 2000200,
+      "game_sku": 2000200,
+      "category": "playset",
+      "internal_name": "IGP_PLAYSET_InsideOut",
+      "display_name": "Inside Out",
+      "icon": "FE_PlaysetPoster_OUT_Portrait",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        190,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 2000202,
+      "game_sku": 2000202,
+      "category": "playset",
+      "internal_name": "IGP_PLAYSET_TheCloneWars",
+      "display_name": "Star Wars: Twilight of the Republic",
+      "icon": "FE_PlaysetPoster_TCW_Portrait",
+      "franchise": "StarWars",
+      "led_rgb": [
+        255,
+        190,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 2000203,
+      "game_sku": 2000203,
+      "category": "playset",
+      "internal_name": "IGP_PLAYSET_Empire",
+      "display_name": "Star Wars: Rise Against the Empire",
+      "icon": "FE_PlaysetPoster_EMP_Portrait",
+      "franchise": "StarWars",
+      "led_rgb": [
+        255,
+        190,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 2000204,
+      "game_sku": 2000204,
+      "category": "playset",
+      "internal_name": "IGP_PLAYSET_PlaysetX",
+      "display_name": "Star Wars: The Force Awakens",
+      "icon": "psx_FE_PlaysetPoster_Portrait",
+      "franchise": "StarWars",
+      "led_rgb": [
+        255,
+        190,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 2000206,
+      "game_sku": 2000206,
+      "category": "toybox_game",
+      "internal_name": "IGP_PLAYSET_Speedway",
+      "display_name": "Toy Box Speedway",
+      "icon": "FE_PlaysetPoster_Speedway_Portrait",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        190,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 2000207,
+      "game_sku": 2000207,
+      "category": "toybox_game",
+      "internal_name": "IGP_PLAYSET_Takeover",
+      "display_name": "Toy Box Takeover",
+      "icon": "FE_PlaysetPoster_Takeover_Portrait",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        190,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000003,
+      "game_sku": 3000003,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_BoltStrength",
+      "display_name": "Bolt Strength",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000004,
+      "game_sku": 3000004,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_WreckItDamage",
+      "display_name": "Wreck It Damage",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000005,
+      "game_sku": 3000005,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_ChurnabogStrength",
+      "display_name": "Churnabog Strength",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000006,
+      "game_sku": 3000006,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_ChromeDamageIncreaser",
+      "display_name": "Chrome Damage Increaser",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000007,
+      "game_sku": 3000007,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_DoofinshmirtzDamage",
+      "display_name": "Doofinshmirtz Damage",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000008,
+      "game_sku": 3000008,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_ElectroCharge",
+      "display_name": "Electro Charge",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000009,
+      "game_sku": 3000009,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_FelixFixYou",
+      "display_name": "Felix Fix You",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000010,
+      "game_sku": 3000010,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_RapunzelHealing",
+      "display_name": "Rapunzel Healing",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000011,
+      "game_sku": 3000011,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_Chrome_DamageControl",
+      "display_name": "Chrome Damage Control",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000012,
+      "game_sku": 3000012,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_StarCommandShield",
+      "display_name": "Star Command Shield",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000013,
+      "game_sku": 3000013,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_VioletForceField",
+      "display_name": "Violet Force Field",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000014,
+      "game_sku": 3000014,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_PirateBooty",
+      "display_name": "Pirate Booty",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000015,
+      "game_sku": 3000015,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_ScroogeDime",
+      "display_name": "Scrooge Dime",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000016,
+      "game_sku": 3000016,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_UserControl",
+      "display_name": "User Control",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000017,
+      "game_sku": 3000017,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_MickeySorcererHat",
+      "display_name": "Mickey Sorcerer Hat",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        50,
+        50
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000062,
+      "game_sku": 3000062,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_ZurgWrath",
+      "display_name": "Zurg Wrath",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000063,
+      "game_sku": 3000063,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_MerlinSummon",
+      "display_name": "Merlin Summon",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000168,
+      "game_sku": 3000168,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_SHIELDMissileStrike",
+      "display_name": "SHIELDMissile Strike",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        220,
+        35,
+        35
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000169,
+      "game_sku": 3000169,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_ZeusThunderbolts",
+      "display_name": "Zeus Thunderbolts",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000170,
+      "game_sku": 3000170,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_KingLouiesMonkeys",
+      "display_name": "King Louies Monkeys",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000171,
+      "game_sku": 3000171,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_InfinityGauntlet",
+      "display_name": "Infinity Gauntlet",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        220,
+        35,
+        35
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000173,
+      "game_sku": 3000173,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_SorcererSupreme",
+      "display_name": "Sorcerer Supreme",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        220,
+        35,
+        35
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000174,
+      "game_sku": 3000174,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_FlameAttack",
+      "display_name": "Flame Attack",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000175,
+      "game_sku": 3000175,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_BaldMountainSpiritCyclone",
+      "display_name": "Bald Mountain Spirit Cyclone",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000176,
+      "game_sku": 3000176,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_TeamupCaptianMarvel",
+      "display_name": "Teamup Captian Marvel",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        220,
+        35,
+        35
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000177,
+      "game_sku": 3000177,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_TeamupIronPatriot",
+      "display_name": "Teamup Iron Patriot",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        220,
+        35,
+        35
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000178,
+      "game_sku": 3000178,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_TeamupAntMan",
+      "display_name": "Teamup Ant Man",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        220,
+        35,
+        35
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000179,
+      "game_sku": 3000179,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_TeamupWhiteTiger",
+      "display_name": "Teamup White Tiger",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        220,
+        35,
+        35
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000180,
+      "game_sku": 3000180,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_TeamupYondu",
+      "display_name": "Teamup Yondu",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        220,
+        35,
+        35
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000181,
+      "game_sku": 3000181,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_WinterSoldier",
+      "display_name": "Winter Soldier",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        220,
+        35,
+        35
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000182,
+      "game_sku": 3000182,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_StarkArcReactor",
+      "display_name": "Stark Arc Reactor",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        220,
+        35,
+        35
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000183,
+      "game_sku": 3000183,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_GamaRays",
+      "display_name": "Gama Rays",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        220,
+        35,
+        35
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000184,
+      "game_sku": 3000184,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_AlienSymbote",
+      "display_name": "Alien Symbote",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        220,
+        35,
+        35
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000185,
+      "game_sku": 3000185,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_AllForOne",
+      "display_name": "All For One",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000186,
+      "game_sku": 3000186,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_SandyClawsSurprise",
+      "display_name": "Sandy Claws Surprise",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000187,
+      "game_sku": 3000187,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_GloryDays",
+      "display_name": "Glory Days",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000188,
+      "game_sku": 3000188,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_CursedAztecGold",
+      "display_name": "Cursed Aztec Gold",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000189,
+      "game_sku": 3000189,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_SentinelLiberty",
+      "display_name": "Sentinel Liberty",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        220,
+        35,
+        35
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000190,
+      "game_sku": 3000190,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_ImmortalIronFist",
+      "display_name": "Immortal Iron Fist",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        220,
+        35,
+        35
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000191,
+      "game_sku": 3000191,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_SpaceArmor",
+      "display_name": "Space Armor",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        220,
+        35,
+        35
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000192,
+      "game_sku": 3000192,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_RagsToRiches",
+      "display_name": "Rags To Riches",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000193,
+      "game_sku": 3000193,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_Falcon",
+      "display_name": "Falcon",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        220,
+        35,
+        35
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000194,
+      "game_sku": 3000194,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_MarkOne",
+      "display_name": "Mark One",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000200,
+      "game_sku": 3000200,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_TimeBomb",
+      "display_name": "Time Bomb",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000206,
+      "game_sku": 3000206,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_TeamupMace",
+      "display_name": "Teamup Mace",
+      "icon": "",
+      "franchise": "StarWars",
+      "led_rgb": [
+        30,
+        144,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000209,
+      "game_sku": 3000209,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_LukePilot",
+      "display_name": "Luke Pilot",
+      "icon": "",
+      "franchise": "StarWars",
+      "led_rgb": [
+        30,
+        220,
+        60
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000216,
+      "game_sku": 3000216,
+      "category": "round_disc",
+      "internal_name": "PSX_IGP_COIN_PSX_U_Costume",
+      "display_name": "IGP COIN PSX U Costume",
+      "icon": "",
+      "franchise": "StarWars",
+      "led_rgb": [
+        30,
+        144,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000217,
+      "game_sku": 3000217,
+      "category": "round_disc",
+      "internal_name": "PSX_IGP_COIN_PSX_J_Costume",
+      "display_name": "IGP COIN PSX J Costume",
+      "icon": "",
+      "franchise": "StarWars",
+      "led_rgb": [
+        30,
+        144,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000218,
+      "game_sku": 3000218,
+      "category": "round_disc",
+      "internal_name": "PSX_IGP_COIN_PSX_Event_Team_01",
+      "display_name": "IGP COIN PSX Event Team 01",
+      "icon": "",
+      "franchise": "StarWars",
+      "led_rgb": [
+        30,
+        144,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000222,
+      "game_sku": 3000222,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_OfficerWilde",
+      "display_name": "Officer Wilde",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000223,
+      "game_sku": 3000223,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_MeterMaidJudy",
+      "display_name": "Meter Maid Judy",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000226,
+      "game_sku": 3000226,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_DarkHawkBlast",
+      "display_name": "Dark Hawk Blast",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        220,
+        35,
+        35
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000227,
+      "game_sku": 3000227,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_CosmicCubeBlast",
+      "display_name": "Cosmic Cube Blast",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        220,
+        35,
+        35
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000228,
+      "game_sku": 3000228,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_LeiaBoushh",
+      "display_name": "Leia Boushh",
+      "icon": "",
+      "franchise": "StarWars",
+      "led_rgb": [
+        30,
+        144,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000231,
+      "game_sku": 3000231,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_KingdomHeartsMickey",
+      "display_name": "Kingdom Hearts Mickey",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        50,
+        50
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000444,
+      "game_sku": 3000444,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_Baymax_MarkOne",
+      "display_name": "Baymax Mark One",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000445,
+      "game_sku": 3000445,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_ObiWan_Old",
+      "display_name": "Obi Wan Old",
+      "icon": "",
+      "franchise": "StarWars",
+      "led_rgb": [
+        30,
+        144,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 3000446,
+      "game_sku": 3000446,
+      "category": "round_disc",
+      "internal_name": "IGP_COIN_HanSolo_Old",
+      "display_name": "Han Solo Old",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        0,
+        180,
+        255
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000018,
+      "game_sku": 4000018,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_MickeyJalopy",
+      "display_name": "Mickey Jalopy",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000019,
+      "game_sku": 4000019,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_CinderellaCoach",
+      "display_name": "Cinderella Coach",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000020,
+      "game_sku": 4000020,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_MuppetsBus",
+      "display_name": "Muppets Bus",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000021,
+      "game_sku": 4000021,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_CruellaCar",
+      "display_name": "Cruella Car",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000022,
+      "game_sku": 4000022,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_PizzaPlanetTruck",
+      "display_name": "Pizza Planet Truck",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000023,
+      "game_sku": 4000023,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_MikeCar",
+      "display_name": "Mike Car",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000025,
+      "game_sku": 4000025,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_ParkingLotTram",
+      "display_name": "Parking Lot Tram",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000026,
+      "game_sku": 4000026,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_HookShip",
+      "display_name": "Hook Ship",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000027,
+      "game_sku": 4000027,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_DumboRide",
+      "display_name": "Dumbo Ride",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000028,
+      "game_sku": 4000028,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_CalicoHelicopter",
+      "display_name": "Calico Helicopter",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000029,
+      "game_sku": 4000029,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_TangledMaximus",
+      "display_name": "Tangled Maximus",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000030,
+      "game_sku": 4000030,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_BraveAngus",
+      "display_name": "Brave Angus",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000031,
+      "game_sku": 4000031,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_AbuElephant",
+      "display_name": "Abu Elephant",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000032,
+      "game_sku": 4000032,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_SleepyHollowHorse",
+      "display_name": "Sleepy Hollow Horse",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000033,
+      "game_sku": 4000033,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_BeautyBeastPhillippe",
+      "display_name": "Beauty Beast Phillippe",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000034,
+      "game_sku": 4000034,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_KhanHorse",
+      "display_name": "Khan Horse",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000035,
+      "game_sku": 4000035,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_TarzanTantor",
+      "display_name": "Tarzan Tantor",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000036,
+      "game_sku": 4000036,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_MulanCannon",
+      "display_name": "Mulan Cannon",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000037,
+      "game_sku": 4000037,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_StitchBlaster",
+      "display_name": "Stitch Blaster",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000038,
+      "game_sku": 4000038,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_MidwayGun",
+      "display_name": "Midway Gun",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000039,
+      "game_sku": 4000039,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_FlamingoMallet",
+      "display_name": "Flamingo Mallet",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000040,
+      "game_sku": 4000040,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_TennisBallCane",
+      "display_name": "Tennis Ball Cane",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000041,
+      "game_sku": 4000041,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_StitchSurfboard",
+      "display_name": "Stitch Surfboard",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000042,
+      "game_sku": 4000042,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_CondorGlider",
+      "display_name": "Condor Glider",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000043,
+      "game_sku": 4000043,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_WallEFireExtinguisher",
+      "display_name": "Wall EFire Extinguisher",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000044,
+      "game_sku": 4000044,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_TronTextures",
+      "display_name": "Tron Textures",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000045,
+      "game_sku": 4000045,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_WallETextures",
+      "display_name": "Wall ETextures",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000046,
+      "game_sku": 4000046,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_SugarRushTextures",
+      "display_name": "Sugar Rush Textures",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000048,
+      "game_sku": 4000048,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_FrankenweenieTextures",
+      "display_name": "Frankenweenie Textures",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000049,
+      "game_sku": 4000049,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_NightmareTextures",
+      "display_name": "Nightmare Textures",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000051,
+      "game_sku": 4000051,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_FrozenTextures",
+      "display_name": "Frozen Textures",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000052,
+      "game_sku": 4000052,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_TangledTextures",
+      "display_name": "Tangled Textures",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000053,
+      "game_sku": 4000053,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_TronSkydome",
+      "display_name": "Tron Skydome",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000054,
+      "game_sku": 4000054,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_WallESkydome",
+      "display_name": "Wall ESkydome",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000055,
+      "game_sku": 4000055,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_SugarRushSkydome",
+      "display_name": "Sugar Rush Skydome",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000057,
+      "game_sku": 4000057,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_FrankenweenieSkydome",
+      "display_name": "Frankenweenie Skydome",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000058,
+      "game_sku": 4000058,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_NightmareSkydome",
+      "display_name": "Nightmare Skydome",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000060,
+      "game_sku": 4000060,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_FrozenSkydome",
+      "display_name": "Frozen Skydome",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000061,
+      "game_sku": 4000061,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_TangledSkydome",
+      "display_name": "Tangled Skydome",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000064,
+      "game_sku": 4000064,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_BuzzRide",
+      "display_name": "Buzz Ride",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000065,
+      "game_sku": 4000065,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_NemoTextures",
+      "display_name": "Nemo Textures",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000066,
+      "game_sku": 4000066,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_NemoSkydome",
+      "display_name": "Nemo Skydome",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000067,
+      "game_sku": 4000067,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_AliceTextures",
+      "display_name": "Alice Textures",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000068,
+      "game_sku": 4000068,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_AliceSkydome",
+      "display_name": "Alice Skydome",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000069,
+      "game_sku": 4000069,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_PhineasTextures",
+      "display_name": "Phineas Textures",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000070,
+      "game_sku": 4000070,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_PhineasSkydome",
+      "display_name": "Phineas Skydome",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000101,
+      "game_sku": 4000101,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_IronmanTexture",
+      "display_name": "Ironman Texture",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000102,
+      "game_sku": 4000102,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_SpideyTexture",
+      "display_name": "Spidey Texture",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000103,
+      "game_sku": 4000103,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_HulkTexture",
+      "display_name": "Hulk Texture",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000104,
+      "game_sku": 4000104,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_GravityFallsTexture",
+      "display_name": "Gravity Falls Texture",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000105,
+      "game_sku": 4000105,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_NeverlandTexture",
+      "display_name": "Neverland Texture",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000106,
+      "game_sku": 4000106,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_LionKingTexture",
+      "display_name": "Lion King Texture",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000108,
+      "game_sku": 4000108,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_HerosDutyTexture",
+      "display_name": "Heros Duty Texture",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000109,
+      "game_sku": 4000109,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_StarLordTexture",
+      "display_name": "Star Lord Texture",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000110,
+      "game_sku": 4000110,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_KaZarTexture",
+      "display_name": "Ka Zar Texture",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000111,
+      "game_sku": 4000111,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_GrootTexture",
+      "display_name": "Groot Texture",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000112,
+      "game_sku": 4000112,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_MulanTexture",
+      "display_name": "Mulan Texture",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000113,
+      "game_sku": 4000113,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_AladdinTexture",
+      "display_name": "Aladdin Texture",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000116,
+      "game_sku": 4000116,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_SmallWorldTexture",
+      "display_name": "Small World Texture",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000117,
+      "game_sku": 4000117,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_IronmanSky",
+      "display_name": "Ironman Sky",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000118,
+      "game_sku": 4000118,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_SpideySky",
+      "display_name": "Spidey Sky",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000119,
+      "game_sku": 4000119,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_HulkSky",
+      "display_name": "Hulk Sky",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000120,
+      "game_sku": 4000120,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_GravityFallsSky",
+      "display_name": "Gravity Falls Sky",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000121,
+      "game_sku": 4000121,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_NeverlandSky",
+      "display_name": "Neverland Sky",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000122,
+      "game_sku": 4000122,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_LionKingSky",
+      "display_name": "Lion King Sky",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000124,
+      "game_sku": 4000124,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_HerosDutySky",
+      "display_name": "Heros Duty Sky",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000125,
+      "game_sku": 4000125,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_StarLordSky",
+      "display_name": "Star Lord Sky",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000126,
+      "game_sku": 4000126,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_KaZarSky",
+      "display_name": "Ka Zar Sky",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000127,
+      "game_sku": 4000127,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_GrootSky",
+      "display_name": "Groot Sky",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000128,
+      "game_sku": 4000128,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_MulanSky",
+      "display_name": "Mulan Sky",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000132,
+      "game_sku": 4000132,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_SmallWorldSky",
+      "display_name": "Small World Sky",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000133,
+      "game_sku": 4000133,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_ContainmentTruck",
+      "display_name": "Containment Truck",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000134,
+      "game_sku": 4000134,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_ParadeFloat",
+      "display_name": "Parade Float",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000135,
+      "game_sku": 4000135,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_MrToadsCar",
+      "display_name": "Mr Toads Car",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000136,
+      "game_sku": 4000136,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_MuppetsMostWantedCar",
+      "display_name": "Muppets Most Wanted Car",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000137,
+      "game_sku": 4000137,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_AIWCaterpillar",
+      "display_name": "AIWCaterpillar",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000138,
+      "game_sku": 4000138,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_EglantineMotorcycle",
+      "display_name": "Eglantine Motorcycle",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000139,
+      "game_sku": 4000139,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_MedusaSwampMobile",
+      "display_name": "Medusa Swamp Mobile",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000140,
+      "game_sku": 4000140,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_HydraMotorcycle",
+      "display_name": "Hydra Motorcycle",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000141,
+      "game_sku": 4000141,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_DarkwingRatcatcher",
+      "display_name": "Darkwing Ratcatcher",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000143,
+      "game_sku": 4000143,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_SwineTrek",
+      "display_name": "Swine Trek",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000145,
+      "game_sku": 4000145,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_SpiderCopter",
+      "display_name": "Spider Copter",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000146,
+      "game_sku": 4000146,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_AerialAreaRug",
+      "display_name": "Aerial Area Rug",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000147,
+      "game_sku": 4000147,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_JackOLanternGlider",
+      "display_name": "Jack OLantern Glider",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000148,
+      "game_sku": 4000148,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_SpidermanBuggy",
+      "display_name": "Spiderman Buggy",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000149,
+      "game_sku": 4000149,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_SkellingtonReindeer",
+      "display_name": "Skellington Reindeer",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000150,
+      "game_sku": 4000150,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_FantasylandHorse",
+      "display_name": "Fantasyland Horse",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000151,
+      "game_sku": 4000151,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_Sleipnir",
+      "display_name": "Sleipnir",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000152,
+      "game_sku": 4000152,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_GusTheMule",
+      "display_name": "Gus The Mule",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000154,
+      "game_sku": 4000154,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_GrapplingGun",
+      "display_name": "Grappling Gun",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000156,
+      "game_sku": 4000156,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_ChainWhip",
+      "display_name": "Chain Whip",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000157,
+      "game_sku": 4000157,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_BoomerangFish",
+      "display_name": "Boomerang Fish",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000158,
+      "game_sku": 4000158,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_CalhounSidearm",
+      "display_name": "Calhoun Sidearm",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000160,
+      "game_sku": 4000160,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_FalconWings",
+      "display_name": "Falcon Wings",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000161,
+      "game_sku": 4000161,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_KittenFists",
+      "display_name": "Kitten Fists",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000162,
+      "game_sku": 4000162,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_SolarBoard",
+      "display_name": "Solar Board",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000163,
+      "game_sku": 4000163,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_VibraniumKnives",
+      "display_name": "Vibranium Knives",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000164,
+      "game_sku": 4000164,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_MysticalCloak",
+      "display_name": "Mystical Cloak",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000165,
+      "game_sku": 4000165,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_MagicCarpet",
+      "display_name": "Magic Carpet",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000166,
+      "game_sku": 4000166,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_ChemCapsules",
+      "display_name": "Chem Capsules",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000167,
+      "game_sku": 4000167,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_AladdinSky",
+      "display_name": "Aladdin Sky",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000193,
+      "game_sku": 4000193,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_Lola",
+      "display_name": "Lola",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000194,
+      "game_sku": 4000194,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_SpiderCycle",
+      "display_name": "Spider Cycle",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000195,
+      "game_sku": 4000195,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_AvengersQuinjet",
+      "display_name": "Avengers Quinjet",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000196,
+      "game_sku": 4000196,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_SpiderGlider",
+      "display_name": "Spider Glider",
+      "icon": "",
+      "franchise": "Marvel",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000197,
+      "game_sku": 4000197,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_Lightcycle",
+      "display_name": "Lightcycle",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000198,
+      "game_sku": 4000198,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_Lightjet",
+      "display_name": "Lightjet",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000201,
+      "game_sku": 4000201,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_UrsulaGun",
+      "display_name": "Ursula Gun",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000202,
+      "game_sku": 4000202,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_TomorrowLandTexture",
+      "display_name": "Tomorrow Land Texture",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000203,
+      "game_sku": 4000203,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_TomorrowLandSky",
+      "display_name": "Tomorrow Land Sky",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000204,
+      "game_sku": 4000204,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_CloneWarsSky",
+      "display_name": "Clone Wars Sky",
+      "icon": "",
+      "franchise": "StarWars",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000205,
+      "game_sku": 4000205,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_CloneWarsTexture",
+      "display_name": "Clone Wars Texture",
+      "icon": "",
+      "franchise": "StarWars",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000207,
+      "game_sku": 4000207,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_GeneralGrievousBike",
+      "display_name": "General Grievous Bike",
+      "icon": "",
+      "franchise": "StarWars",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000210,
+      "game_sku": 4000210,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_Slave1",
+      "display_name": "Slave1",
+      "icon": "",
+      "franchise": "StarWars",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000211,
+      "game_sku": 4000211,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_YWing",
+      "display_name": "YWing",
+      "icon": "",
+      "franchise": "StarWars",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000212,
+      "game_sku": 4000212,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_Arlo",
+      "display_name": "Arlo",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000213,
+      "game_sku": 4000213,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_Nash",
+      "display_name": "Nash",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000214,
+      "game_sku": 4000214,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_Butch",
+      "display_name": "Butch",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000215,
+      "game_sku": 4000215,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_Ramsey",
+      "display_name": "Ramsey",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000220,
+      "game_sku": 4000220,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_StarsOverSahara",
+      "display_name": "Stars Over Sahara",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000221,
+      "game_sku": 4000221,
+      "category": "hex_disc",
+      "internal_name": "IGP_COIN_SaharaSquareSands",
+      "display_name": "Sahara Square Sands",
+      "icon": "",
+      "franchise": "Disney",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    },
+    {
+      "model_id": 4000229,
+      "game_sku": 4000229,
+      "category": "hex_disc",
+      "internal_name": "PSX_IGP_COIN_QuadJumper",
+      "display_name": "IGP COIN Quad Jumper",
+      "icon": "",
+      "franchise": "StarWars",
+      "led_rgb": [
+        255,
+        140,
+        0
+      ],
+      "pc_supported": true
+    }
+  ]
+}

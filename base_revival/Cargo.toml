@@ -1,0 +1,18 @@
+[package]
+name = "base_revival"
+version = "0.2.0"
+edition = "2021"
+description = "Physical Disney Infinity Base transport, protocol, and read-only NFC ID decoder for Infinity: Online Revival"
+license = "MIT"
+
+[lib]
+name = "base_revival"
+path = "src/lib.rs"
+
+[[bin]]
+name = "base_diag"
+path = "src/bin/base_diag.rs"
+
+[[bin]]
+name = "base_bridge"
+path = "src/bin/base_bridge.rs"
