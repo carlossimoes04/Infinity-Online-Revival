@@ -13,6 +13,7 @@ tauri-build = { version = "2", features = [] }
 
 [dependencies]
 ior-server = { path = "../ior-server" }
+base_revival = { path = "../../../base_revival" }
 tauri = { version = "2", features = [] }
 tokio = { version = "1", features = ["full"] }
 axum = "0.7"

@@ -378,6 +378,9 @@ struct LauncherState {
     game_instances: Mutex<HashMap<u32, TrackedInstance>>,
     http_client: reqwest::Client,
     app_logs: Arc<Mutex<Vec<String>>>,
+    #[cfg(windows)]
+    base_bridge: base_revival::ipc::EmbeddedBridgeHandle,
+    artwork_cache: Mutex<base_revival::artwork::ArtworkCache>,
 }
 
 impl LauncherState {
@@ -2090,6 +2093,177 @@ async fn decline_game_invite(
     Ok(())
 }
 
+#[derive(Debug, Clone, Serialize)]
+struct BaseToyDto {
+    model_id: u32,
+    game_sku: u32,
+    display_name: String,
+    category: String,
+    franchise: String,
+    icon: String,
+    led_rgb: [u8; 3],
+    warning: Option<String>,
+    artwork_data_url: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize)]
+struct XboxDriverDiagDto {
+    family: String,
+    vid: String,
+    pid: String,
+    service_name: String,
+    winusb_ready: bool,
+}
+
+#[derive(Debug, Clone, Serialize)]
+struct BaseStatusDto {
+    connected: bool,
+    family: String,
+    description: String,
+    game_connected: bool,
+    removal_mode: String,
+    leds_enabled: bool,
+    led_brightness: u8,
+    hex_led: [u8; 3],
+    p1_led: [u8; 3],
+    p2_led: [u8; 3],
+    total_toys: usize,
+    hex: Vec<BaseToyDto>,
+    player1: Vec<BaseToyDto>,
+    player2: Vec<BaseToyDto>,
+    xbox_diagnostics: Vec<XboxDriverDiagDto>,
+}
+
+#[tauri::command]
+fn get_base_status(state: State<'_, LauncherState>) -> Result<BaseStatusDto, String> {
+    #[cfg(windows)]
+    {
+        let st = state.base_bridge.snapshot();
+        let game_dir = PathBuf::from(&state.config.lock().unwrap().game_dir);
+        let mut cache = state.artwork_cache.lock().unwrap();
+
+        let map_toys = |items: &[base_revival::ipc::UiPadToy],
+                        cache: &mut base_revival::artwork::ArtworkCache|
+         -> Vec<BaseToyDto> {
+            items
+                .iter()
+                .map(|t| {
+                    let artwork_data_url = if !t.icon.is_empty() && game_dir.is_dir() {
+                        cache.get_or_load(&game_dir, &t.icon)
+                    } else {
+                        None
+                    };
+                    BaseToyDto {
+                        model_id: t.model_id,
+                        game_sku: t.game_sku,
+                        display_name: t.display_name.clone(),
+                        category: t.category.clone(),
+                        franchise: t.franchise.clone(),
+                        icon: t.icon.clone(),
+                        led_rgb: t.led_rgb,
+                        warning: t.warning.clone(),
+                        artwork_data_url,
+                    }
+                })
+                .collect()
+        };
+
+        let hex = map_toys(&st.hex, &mut cache);
+        let player1 = map_toys(&st.player1, &mut cache);
+        let player2 = map_toys(&st.player2, &mut cache);
+        let total_toys = hex.len() + player1.len() + player2.len();
+
+        let xbox_diagnostics = base_revival::transport::diagnose_xbox_bases()
+            .into_iter()
+            .map(|d| XboxDriverDiagDto {
+                family: format!("{}", d.family),
+                vid: format!("0x{:04X}", d.vid),
+                pid: format!("0x{:04X}", d.pid),
+                service_name: d.service_name,
+                winusb_ready: d.winusb_ready,
+            })
+            .collect();
+
+        Ok(BaseStatusDto {
+            connected: st.connected,
+            family: st.family,
+            description: st.description,
+            game_connected: st.game_connected,
+            removal_mode: st.removal_mode.as_str().to_string(),
+            leds_enabled: st.leds_enabled,
+            led_brightness: st.led_brightness,
+            hex_led: st.hex_led,
+            p1_led: st.p1_led,
+            p2_led: st.p2_led,
+            total_toys,
+            hex,
+            player1,
+            player2,
+            xbox_diagnostics,
+        })
+    }
+    #[cfg(not(windows))]
+    {
+        let _ = state;
+        Ok(BaseStatusDto {
+            connected: false,
+            family: "Unsupported".to_string(),
+            description: "Physical Base Revival is Windows-only".to_string(),
+            game_connected: false,
+            removal_mode: "authentic".to_string(),
+            leds_enabled: true,
+            led_brightness: 100,
+            hex_led: [0, 35, 90],
+            p1_led: [0, 35, 90],
+            p2_led: [0, 35, 90],
+            total_toys: 0,
+            hex: vec![],
+            player1: vec![],
+            player2: vec![],
+            xbox_diagnostics: vec![],
+        })
+    }
+}
+
+#[tauri::command]
+fn set_base_settings(
+    state: State<'_, LauncherState>,
+    removal_mode: String,
+    leds_enabled: bool,
+    led_brightness: u8,
+) -> Result<(), String> {
+    #[cfg(windows)]
+    {
+        let mode = if removal_mode.eq_ignore_ascii_case("seamless") {
+            base_revival::ipc::RemovalMode::Seamless
+        } else {
+            base_revival::ipc::RemovalMode::Authentic
+        };
+        state
+            .base_bridge
+            .set_settings(mode, leds_enabled, led_brightness);
+    }
+    Ok(())
+}
+
+#[tauri::command]
+fn test_base_leds(state: State<'_, LauncherState>) -> Result<(), String> {
+    #[cfg(windows)]
+    {
+        state.base_bridge.test_leds();
+    }
+    Ok(())
+}
+
+#[tauri::command]
+fn rescan_base(state: State<'_, LauncherState>) -> Result<(), String> {
+    #[cfg(windows)]
+    {
+        state.base_bridge.rescan();
+    }
+    Ok(())
+}
+
 #[tauri::command]
 fn bring_window_to_front(window: tauri::WebviewWindow) -> Result<(), String> {
     let _ = window.unminimize();
@@ -2137,6 +2311,30 @@ fn main() {
         .build()
         .expect("Failed to create HTTP client");
 
+    let app_logs = Arc::new(Mutex::new(vec![format!(
+        "[{}] Infinity: Online Revival started.",
+        chrono::Local::now().format("%H:%M:%S")
+    )]));
+
+    #[cfg(windows)]
+    let base_bridge = {
+        let logs_for_base = Arc::clone(&app_logs);
+        base_revival::ipc::spawn_embedded_bridge(
+            base_revival::ipc::DEFAULT_PIPE_NAME.to_string(),
+            base_revival::ipc::RemovalMode::Authentic,
+            move |msg| {
+                let ts = chrono::Local::now().format("%H:%M:%S");
+                if let Ok(mut guard) = logs_for_base.lock() {
+                    guard.push(format!("[{}] {}", ts, msg));
+                    if guard.len() > 400 {
+                        let excess = guard.len() - 400;
+                        guard.drain(0..excess);
+                    }
+                }
+            },
+        )
+    };
+
     let state = LauncherState {
         data_dir,
         config: Mutex::new(cfg),
@@ -2144,10 +2342,10 @@ fn main() {
         active_session: Mutex::new(initial_session),
         game_instances: Mutex::new(HashMap::new()),
         http_client,
-        app_logs: Arc::new(Mutex::new(vec![format!(
-            "[{}] Infinity: Online Revival started.",
-            chrono::Local::now().format("%H:%M:%S")
-        )])),
+        app_logs,
+        #[cfg(windows)]
+        base_bridge,
+        artwork_cache: Mutex::new(base_revival::artwork::ArtworkCache::new()),
     };
 
     tauri::Builder::default()
@@ -2184,6 +2382,10 @@ fn main() {
             accept_game_invite,
             decline_game_invite,
             bring_window_to_front,
+            get_base_status,
+            set_base_settings,
+            test_base_leds,
+            rescan_base,
         ])
         .run(tauri::generate_context!())
         .expect("Failed to run Infinity: Online Revival");

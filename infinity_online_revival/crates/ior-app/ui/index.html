@@ -22,7 +22,7 @@
         </div>
         <div>
           <div class="brand-title">INFINITY: <span class="gold-text">ONLINE REVIVAL</span></div>
-          <div class="brand-sub">DISNEY INFINITY 3.0 • EDITION REVIVAL v0.1.1</div>
+          <div class="brand-sub">DISNEY INFINITY 3.0 • EDITION REVIVAL v0.2.0</div>
         </div>
       </div>
 
@@ -75,6 +75,11 @@
           <button class="nav-item" data-tab="account">
             <span class="nav-icon">❖</span>
             <span>Disney Account</span>
+          </button>
+          <button class="nav-item" data-tab="base">
+            <span class="nav-icon">⬣</span>
+            <span>Infinity Base</span>
+            <span class="nav-badge" id="badgeBase">--</span>
           </button>
           <button class="nav-item" data-tab="settings">
             <span class="nav-icon">⚙</span>
@@ -431,6 +436,87 @@
                     </label>
                     <button class="btn-gold" id="btnDoRegister">Create Account &amp; Activate</button>
                   </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: INFINITY BASE -->
+        <section class="tab-panel" id="tab-base">
+          <div class="di3-window">
+            <div class="di3-ear"><span class="ear-glyph">⬣</span></div>
+            <div class="di3-header">
+              <span class="di3-header-title">INFINITY BASE — PHYSICAL PORTAL</span>
+              <span class="header-tag" id="baseGameLinkPill"><span class="dot"></span><span>Game: Waiting</span></span>
+            </div>
+
+            <div class="di3-body">
+              <!-- Hardware Status & Utility Bar -->
+              <div class="base-status-bar">
+                <div class="base-hw-info">
+                  <span class="dot" id="baseHwDot"></span>
+                  <div>
+                    <div class="base-hw-title" id="baseHwTitle">No Disney Infinity Base connected</div>
+                    <div class="base-hw-sub" id="baseHwSub">Plug in a PS3 / PS4 / Wii / Wii U, Xbox 360, or Xbox One base via USB (Read-Only ID mode — your figures stay 100% untouched).</div>
+                  </div>
+                </div>
+                <div class="base-hw-actions">
+                  <button class="btn-ghost xs" id="btnBaseTestLeds">Test LEDs</button>
+                  <button class="btn-ghost xs" id="btnBaseRescan">Re-Scan</button>
+                </div>
+              </div>
+
+              <!-- Optional Xbox WinUSB Driver Guidance Banner -->
+              <div class="info-banner hidden mt-12" id="baseXboxBanner" style="border-color:rgba(255,190,40,0.65);background:rgba(120,76,10,0.32);color:#ffe9a8"></div>
+
+              <!-- Authentic 3-Pad Physical Base Visualizer -->
+              <div class="base-stage mt-14">
+                <div class="base-pad-row base-pad-row-top">
+                  <div class="base-pad base-pad-hex" id="padHex">
+                    <div class="pad-label">HEX PAD (1)</div>
+                    <div class="pad-slot-content" id="padHexContent">
+                      <div class="pad-empty">Place Play Set or Hex Disc</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="base-pad-row base-pad-row-bottom">
+                  <div class="base-pad base-pad-circle" id="padP1">
+                    <div class="pad-label">PLAYER 1 (2)</div>
+                    <div class="pad-slot-content" id="padP1Content">
+                      <div class="pad-empty">Place Figure</div>
+                    </div>
+                  </div>
+
+                  <div class="base-pad base-pad-circle" id="padP2">
+                    <div class="pad-label">PLAYER 2 (3)</div>
+                    <div class="pad-slot-content" id="padP2Content">
+                      <div class="pad-empty">Place Figure</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick Controls Card -->
+              <div class="subpanel mt-14">
+                <div class="gold-heading sm">Base Quick Settings</div>
+                <div class="base-controls-grid">
+                  <label>
+                    <span>Figure Removal Behavior</span>
+                    <select id="baseRemovalMode" class="input select">
+                      <option value="authentic">Authentic (Ghost / Hologram on lift)</option>
+                      <option value="seamless">Seamless (Keep character active on lift)</option>
+                    </select>
+                  </label>
+                  <label class="checkbox-field" style="align-self:end;padding-bottom:6px">
+                    <input type="checkbox" id="baseLedsEnabled" checked />
+                    <span>Sync Physical Pad LEDs</span>
+                  </label>
+                  <label>
+                    <span>LED Brightness: <strong id="baseBrightnessVal">100%</strong></span>
+                    <input type="range" id="baseLedBrightness" min="0" max="100" value="100" style="width:100%;accent-color:#38b6ff" />
+                  </label>
                 </div>
               </div>
             </div>

@@ -96,6 +96,140 @@ function switchTab(tabName) {
     loadOnlineClients();
     loadSessions();
   }
+  if (tabName === "base") {
+    refreshBaseStatus();
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Infinity Base Visualizer (Phase 5)
+// ---------------------------------------------------------------------------
+let baseSettingsSynced = false;
+
+function applyPadGlow(padEl, rgb, connected, hasWarning) {
+  if (!padEl) return;
+  if (!connected) {
+    padEl.style.borderColor = "rgba(90, 140, 200, 0.25)";
+    padEl.style.boxShadow = "none";
+    return;
+  }
+  const [r, g, b] = hasWarning ? [255, 140, 0] : rgb;
+  padEl.style.borderColor = `rgb(${r}, ${g}, ${b})`;
+  padEl.style.boxShadow = `0 0 26px rgba(${r}, ${g}, ${b}, 0.55), inset 0 0 20px rgba(${r}, ${g}, ${b}, 0.22)`;
+}
+
+function renderPadSlot(containerEl, toys, emptyText, isHex) {
+  if (!containerEl) return;
+  if (!toys || toys.length === 0) {
+    containerEl.innerHTML = `<div class="pad-empty">${escapeHtml(emptyText)}</div>`;
+    return;
+  }
+
+  // Primary toy: prefer Avatar/PlaySet/ToyBoxGame first, else first disc
+  const primaryIdx = toys.findIndex(
+    (t) => t.category === "Avatar" || t.category === "Play Set" || t.category === "Toy Box Game"
+  );
+  const primary = primaryIdx >= 0 ? toys[primaryIdx] : toys[0];
+  const extras = toys.filter((_, i) => i !== (primaryIdx >= 0 ? primaryIdx : 0));
+
+  const artHtml = primary.artwork_data_url
+    ? `<img class="pad-art" src="${primary.artwork_data_url}" alt="${escapeHtml(primary.display_name)}" />`
+    : `<div class="pad-art-fallback">${isHex ? "⬡" : "★"}</div>`;
+
+  const warnHtml = primary.warning
+    ? `<div class="pad-toy-warn">⚠ ${escapeHtml(primary.warning)}</div>`
+    : "";
+
+  let stackHtml = "";
+  if (extras.length > 0) {
+    const chips = extras
+      .map((d) => {
+        const thumb = d.artwork_data_url
+          ? `<img src="${d.artwork_data_url}" alt="" />`
+          : `<span>●</span>`;
+        return `<div class="pad-disc-chip" title="${escapeHtml(d.display_name)} (${escapeHtml(d.category)})">${thumb}<span>${escapeHtml(d.display_name)}</span></div>`;
+      })
+      .join("");
+    stackHtml = `<div class="pad-disc-stack">${chips}</div>`;
+  }
+
+  containerEl.innerHTML = `
+    ${artHtml}
+    <div class="pad-toy-name" title="${escapeHtml(primary.display_name)}">${escapeHtml(primary.display_name)}</div>
+    <div class="pad-toy-meta">${escapeHtml(primary.category)} • #${primary.model_id}</div>
+    ${warnHtml}
+    ${stackHtml}
+  `;
+}
+
+async function refreshBaseStatus() {
+  let st = null;
+  try {
+    st = await invoke("get_base_status");
+  } catch (_) {
+    return;
+  }
+
+  const badge = document.getElementById("badgeBase");
+  if (badge) {
+    badge.textContent = st.connected ? String(st.total_toys) : "--";
+  }
+
+  const hwDot = document.getElementById("baseHwDot");
+  const hwTitle = document.getElementById("baseHwTitle");
+  const hwSub = document.getElementById("baseHwSub");
+  const gamePill = document.getElementById("baseGameLinkPill");
+
+  if (hwDot) {
+    hwDot.className = st.connected ? "dot online" : "dot";
+  }
+  if (hwTitle) {
+    hwTitle.textContent = st.connected ? st.description : "No Disney Infinity Base connected";
+  }
+  if (hwSub) {
+    hwSub.textContent = st.connected
+      ? `${st.family} • Read-Only ID mode (PC save progression used)`
+      : "Plug in a PS3 / PS4 / Wii / Wii U, Xbox 360, or Xbox One base via USB (Read-Only ID mode).";
+  }
+  if (gamePill) {
+    gamePill.innerHTML = st.game_connected
+      ? `<span class="dot online"></span><span>Game: Connected</span>`
+      : `<span class="dot"></span><span>Game: Waiting</span>`;
+  }
+
+  // Xbox WinUSB driver diagnostic banner
+  const xbBanner = document.getElementById("baseXboxBanner");
+  if (xbBanner) {
+    const needsDriver = (st.xbox_diagnostics || []).filter((d) => !d.winusb_ready);
+    if (needsDriver.length > 0) {
+      const first = needsDriver[0];
+      xbBanner.classList.remove("hidden");
+      xbBanner.innerHTML = `<strong>Xbox Base Detected (${escapeHtml(first.family)} ${escapeHtml(first.vid)}:${escapeHtml(first.pid)}):</strong> Current Windows driver is <code>${escapeHtml(first.service_name)}</code>. Bind <strong>WinUSB</strong> once using <strong>Zadig</strong> so Base Revival can communicate with it.`;
+    } else {
+      xbBanner.classList.add("hidden");
+    }
+  }
+
+  // Sync quick settings inputs once on initial load
+  if (!baseSettingsSynced) {
+    baseSettingsSynced = true;
+    const sel = document.getElementById("baseRemovalMode");
+    const chk = document.getElementById("baseLedsEnabled");
+    const rng = document.getElementById("baseLedBrightness");
+    const val = document.getElementById("baseBrightnessVal");
+    if (sel) sel.value = st.removal_mode || "authentic";
+    if (chk) chk.checked = !!st.leds_enabled;
+    if (rng) rng.value = String(st.led_brightness ?? 100);
+    if (val) val.textContent = `${st.led_brightness ?? 100}%`;
+  }
+
+  renderPadSlot(document.getElementById("padHexContent"), st.hex, "Place Play Set or Hex Disc", true);
+  renderPadSlot(document.getElementById("padP1Content"), st.player1, "Place Figure", false);
+  renderPadSlot(document.getElementById("padP2Content"), st.player2, "Place Figure", false);
+
+  applyPadGlow(document.getElementById("padHex"), st.hex_led, st.connected, st.hex.some((t) => !!t.warning));
+  applyPadGlow(document.getElementById("padP1"), st.p1_led, st.connected, st.player1.some((t) => !!t.warning));
+  applyPadGlow(document.getElementById("padP2"), st.p2_led, st.connected, st.player2.some((t) => !!t.warning));
 }
 
 // ---------------------------------------------------------------------------
@@ -1068,13 +1202,55 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+  // Infinity Base Quick Controls
+  const pushBaseSettings = async () => {
+    const removalMode = document.getElementById("baseRemovalMode")?.value || "authentic";
+    const ledsEnabled = !!document.getElementById("baseLedsEnabled")?.checked;
+    const ledBrightness = Number(document.getElementById("baseLedBrightness")?.value ?? 100);
+    const val = document.getElementById("baseBrightnessVal");
+    if (val) val.textContent = `${ledBrightness}%`;
+    try {
+      await invoke("set_base_settings", { removalMode, ledsEnabled, ledBrightness });
+    } catch (e) {
+      toast(`${e}`, "error");
+    }
+  };
+  document.getElementById("baseRemovalMode")?.addEventListener("change", pushBaseSettings);
+  document.getElementById("baseLedsEnabled")?.addEventListener("change", pushBaseSettings);
+  document.getElementById("baseLedBrightness")?.addEventListener("input", pushBaseSettings);
+  document.getElementById("btnBaseTestLeds")?.addEventListener("click", async () => {
+    try {
+      await invoke("test_base_leds");
+      toast("LED test sent (Hex=Gold, P1=Blue, P2=Green)!");
+      refreshBaseStatus();
+    } catch (e) {
+      toast(`${e}`, "error");
+    }
+  });
+  document.getElementById("btnBaseRescan")?.addEventListener("click", async () => {
+    try {
+      await invoke("rescan_base");
+      toast("Rescanning physical base...");
+      setTimeout(refreshBaseStatus, 250);
+    } catch (e) {
+      toast(`${e}`, "error");
+    }
+  });
+
   // Initial load & polling
   refreshDashboard();
+  refreshBaseStatus();
   refreshLogs();
   pollInvitesAndActions();
   setInterval(pollInvitesAndActions, 1500);
   setInterval(() => {
+    if (activeTab === "base") {
+      refreshBaseStatus();
+    }
+  }, 600);
+  setInterval(() => {
     refreshDashboard();
+    refreshBaseStatus();
     refreshLogs();
     if (activeTab === "friends") {
       loadFriends();

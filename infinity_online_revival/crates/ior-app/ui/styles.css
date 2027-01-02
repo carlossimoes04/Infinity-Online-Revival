@@ -1024,3 +1024,211 @@ html, body {
 .mt-12 { margin-top: 12px; }
 .mt-14 { margin-top: 14px; }
 .mt-18 { margin-top: 18px; }
+
+/* ==========================================================================
+   Infinity Base Tab — Physical Portal Visualizer (Phase 5)
+   ========================================================================== */
+.base-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(7, 25, 58, 0.72);
+  border: 1px solid rgba(114, 198, 255, 0.28);
+}
+
+.base-hw-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.base-hw-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.base-hw-sub {
+  font-size: 12px;
+  color: #a8d4f7;
+  margin-top: 2px;
+}
+
+.base-hw-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.base-stage {
+  position: relative;
+  padding: 22px 18px 26px;
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(40, 140, 255, 0.16), rgba(6, 20, 48, 0.85) 75%);
+  border: 1px solid rgba(120, 205, 255, 0.28);
+  box-shadow: inset 0 0 36px rgba(0, 12, 36, 0.75);
+}
+
+.base-pad-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 44px;
+}
+
+.base-pad-row-bottom {
+  margin-top: 18px;
+}
+
+.base-pad {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 12px;
+  background: radial-gradient(circle at 50% 35%, rgba(22, 62, 122, 0.9), rgba(7, 22, 52, 0.96));
+  border: 2.5px solid rgba(90, 180, 255, 0.55);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+  text-align: center;
+}
+
+.base-pad-hex {
+  width: 220px;
+  min-height: 162px;
+  border-radius: 22px;
+}
+
+.base-pad-circle {
+  width: 206px;
+  height: 206px;
+  border-radius: 50%;
+}
+
+.pad-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+  color: #8fd2ff;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.pad-slot-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+}
+
+.pad-empty {
+  font-size: 12px;
+  color: rgba(168, 212, 247, 0.6);
+  border: 1px dashed rgba(130, 200, 255, 0.28);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.pad-art {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
+  border-radius: 10px;
+}
+
+.pad-art-fallback {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 900;
+  color: #ffffff;
+  background: rgba(42, 166, 255, 0.28);
+  border: 1.5px solid rgba(130, 215, 255, 0.55);
+}
+
+.pad-toy-name {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.15;
+  max-width: 168px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pad-toy-meta {
+  font-size: 10.5px;
+  color: #9dd4ff;
+}
+
+.pad-toy-warn {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #ffd166;
+  margin-top: 2px;
+}
+
+.pad-disc-stack {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.pad-disc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #e6f5ff;
+  background: rgba(14, 46, 98, 0.9);
+  border: 1px solid rgba(114, 198, 255, 0.4);
+  max-width: 155px;
+}
+
+.pad-disc-chip img {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.pad-disc-chip span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.base-controls-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 14px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+@media (max-width: 920px) {
+  .base-pad-row-bottom {
+    flex-direction: column;
+    gap: 18px;
+  }
+  .base-controls-grid {
+    grid-template-columns: 1fr;
+  }
+}
