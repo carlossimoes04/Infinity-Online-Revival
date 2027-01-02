@@ -17,9 +17,6 @@
 /proxy_dll/di3_online.ini
 /modding_tools/
 
-# Base revival project
-/base_revival/
-
 # Runtime data, databases & logs
 *.log
 *.db
