@@ -24,6 +24,8 @@
 #pragma comment(lib, "ws2_32.lib")
 #pragma comment(lib, "winhttp.lib")
 
+#include "base_revival_bridge.h"
+
 namespace {
 
 constexpr uint8_t kNatNegMagic[6] = {0xFD, 0xFC, 0x1E, 0x66, 0x6A, 0xB2};
@@ -6045,6 +6047,12 @@ BOOL WINAPI Hook_PeekMessageW(LPMSG lpMsg, HWND hWnd, UINT wMsgFilterMin, UINT w
         }
     }
 
+    BaseRevival::OnMainThreadTick(
+        g_origVRPCPlaceCharacter,
+        g_ppVRPC2,
+        g_ppVRPC3,
+        g_ppVirtualReader);
+
     return orig_PeekMessageW(lpMsg, hWnd, wMsgFilterMin, wMsgFilterMax, wRemoveMsg);
 }
 
@@ -8869,6 +8877,34 @@ void ApplyDynamicPatches(HMODULE exeMod) {
                                     void* tr = InstallTrampolineHook(target, 5, reinterpret_cast<void*>(&Hook_VRPCPlaceCharacter));
                                     if (tr) {
                                         g_origVRPCPlaceCharacter = reinterpret_cast<PFN_VRPCPlaceCharacter>(tr);
+                                        // Dynamically resolve VirtualToyPad** (+0x1A: `8B 0D <ptr>`) & RemoveFigure (+0x23: `E8 <rel32>`)
+                                        if (target[0x1A] == 0x8B && target[0x1B] == 0x0D) {
+                                            uint32_t tpPtr = 0;
+                                            memcpy(&tpPtr, target + 0x1C, 4);
+                                            BaseRevival::State().ppVRToyPad =
+                                                reinterpret_cast<void**>(static_cast<uintptr_t>(tpPtr));
+                                        }
+                                        if (target[0x23] == 0xE8) {
+                                            int32_t remRel = 0;
+                                            memcpy(&remRel, target + 0x24, 4);
+                                            uint8_t* remFn = target + 0x28 + remRel;
+                                            if (remFn >= textSec.start && remFn < textSec.start + textSec.size) {
+                                                BaseRevival::State().fnRemoveFigure =
+                                                    reinterpret_cast<BaseRevival::PFN_VRRemoveFigure>(remFn);
+                                                Logf("[PATCH] OK BaseRevival::RemoveFigure @ %p (ppVRToyPad=%p)",
+                                                     remFn, BaseRevival::State().ppVRToyPad);
+                                            }
+                                        }
+                                        if (target[0x41] == 0xE8) {
+                                            int32_t plcRel = 0;
+                                            memcpy(&plcRel, target + 0x42, 4);
+                                            uint8_t* plcFn = target + 0x46 + plcRel;
+                                            if (plcFn >= textSec.start && plcFn < textSec.start + textSec.size) {
+                                                BaseRevival::State().fnPlaceFigure =
+                                                    reinterpret_cast<BaseRevival::PFN_VRPlaceFigure>(plcFn);
+                                                Logf("[PATCH] OK BaseRevival::PlaceFigure @ %p", plcFn);
+                                            }
+                                        }
                                         Logf("[PATCH] OK Hook_VRPCPlaceCharacter @ %p (g_ppVRPC2=%p)", target, g_ppVRPC2);
                                     }
                                 }
@@ -10693,6 +10729,7 @@ void InitializeMod() {
     }
 
     ApplyDynamicPatches(exeMod);
+    BaseRevival::Start(&Logf);
 
     if (g_fnInitiateDisneyID || g_fnSendAuth) {
         g_hotkeyThread = CreateThread(nullptr, 0, HotkeyThreadProc, nullptr, 0, nullptr);
@@ -10710,6 +10747,7 @@ BOOL WINAPI DllMain(HINSTANCE hinstDLL, DWORD fdwReason, LPVOID) {
     } else if (fdwReason == DLL_PROCESS_DETACH) {
         if (!g_modActive) return TRUE;
         g_stopThreads.store(true);
+        BaseRevival::Stop();
         if (g_hotkeyThread) {
             CloseHandle(g_hotkeyThread);
             g_hotkeyThread = nullptr;
