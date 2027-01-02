@@ -395,22 +395,19 @@ inline void OnMainThreadTick(
                 SendFeedbackLine(fb);
             }
         } else if (ev.kind == "PLAYSET_PLACED") {
-            if (g_br.fnPlaceFigure) {
-                BrLog("[BASE-REVIVAL] Placing Play Set / Toy Box Game piece (sku=%u, \"%s\")",
-                      ev.sku, ev.name.c_str());
-                g_br.fnPlaceFigure(toyPad, ev.sku, 0, ev.sku, 0u, 0, 0, 0, 0, 0);
-                char fb[96];
-                _snprintf_s(fb, sizeof(fb), _TRUNCATE, "ACK PLAYSET_PLACED sku=%u\nLED 1 255 190 0\n", ev.sku);
-                SendFeedbackLine(fb);
-            }
+            // Note: PC Gold Edition stubbed out the hardware ToyPad Play Set handler (calling
+            // VirtualToyPad::PlaceFigure with a 2000xxx Play Set SKU shows a false "Play Set
+            // Inaccessible" popup on PC). Acknowledge cleanly and light up the Hex Pad gold.
+            BrLog("[BASE-REVIVAL] Play Set / Toy Box Game detected on Hex Pad (sku=%u, \"%s\")",
+                  ev.sku, ev.name.c_str());
+            char fb[96];
+            _snprintf_s(fb, sizeof(fb), _TRUNCATE, "ACK PLAYSET_PLACED sku=%u\nLED 1 255 190 0\n", ev.sku);
+            SendFeedbackLine(fb);
         } else if (ev.kind == "PLAYSET_REMOVED") {
-            if (g_br.fnRemoveFigure) {
-                BrLog("[BASE-REVIVAL] Removing Play Set / Toy Box Game piece (sku=%u)", ev.sku);
-                g_br.fnRemoveFigure(toyPad, ev.sku, 0);
-                char fb[96];
-                _snprintf_s(fb, sizeof(fb), _TRUNCATE, "ACK PLAYSET_REMOVED sku=%u\n", ev.sku);
-                SendFeedbackLine(fb);
-            }
+            BrLog("[BASE-REVIVAL] Play Set / Toy Box Game removed from Hex Pad (sku=%u)", ev.sku);
+            char fb[96];
+            _snprintf_s(fb, sizeof(fb), _TRUNCATE, "ACK PLAYSET_REMOVED sku=%u\n", ev.sku);
+            SendFeedbackLine(fb);
         }
     }
 }
